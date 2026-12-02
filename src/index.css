@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F3F0E7;
+  --color-ivory-light: #FAF8F3;
+  --color-terracotta: #B85E40;
+  --color-terracotta-dark: #9D4C31;
+  --color-warm-grey: #77736F;
+  --color-navy: #33394C;
+  --color-sand: #D6C7B0;
+  --color-espresso: #2B2623;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F3F0E7;
+    color: #2B2623;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    background-color: #F3F0E7;
+    color: #2B2623;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+  }
+}
+
+.paper-texture {
+  background-color: #F3F0E7;
+  background-image: radial-gradient(rgba(119, 115, 111, 0.08) 1px, transparent 0),
+    radial-gradient(rgba(184, 94, 64, 0.05) 1px, transparent 0);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+}
+
+.terracotta-texture {
+  background-color: #B85E40;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 0),
+    linear-gradient(135deg, rgba(184, 94, 64, 1) 0%, rgba(158, 75, 48, 1) 100%);
+  background-size: 26px 26px, 100% 100%;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.6s ease-out both;
+}
