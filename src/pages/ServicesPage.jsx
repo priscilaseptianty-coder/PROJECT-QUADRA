@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Search, MapPin, Star, Briefcase, ArrowRight } from "lucide-react";
+import { Search, ArrowRight } from "lucide-react";
 import { SERVICE_CATEGORIES, SERVICE_CATEGORY_LABELS } from "../data/services.js";
 import { useAtelier } from "../context/AtelierContext.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
@@ -125,8 +125,7 @@ export default function ServicesPage() {
                       <h2 className="font-serif text-2xl text-[#2B2623] mt-1 leading-snug">
                         {pro.name}
                       </h2>
-                      <p className="flex items-center gap-1.5 text-xs text-[#77736F] mt-1">
-                        <MapPin className="w-3.5 h-3.5 text-[#B85E40] shrink-0" />
+                      <p className="text-xs text-[#77736F] mt-1">
                         {pro.location}
                       </p>
                     </div>
@@ -139,15 +138,13 @@ export default function ServicesPage() {
                   <div className="grid grid-cols-3 gap-2 py-3 border-y border-[#D6C7B0]/70 text-xs">
                     <div>
                       <span className="text-[#77736F] block">{t("common.rating")}</span>
-                      <strong className="inline-flex items-center gap-1 text-[#2B2623] mt-0.5">
-                        <Star className="w-3.5 h-3.5 text-[#B85E40] fill-[#B85E40]" />
-                        {pro.rating} ({pro.reviews})
+                      <strong className="text-[#2B2623] mt-0.5 block">
+                        ★ {pro.rating} ({pro.reviews})
                       </strong>
                     </div>
                     <div>
                       <span className="text-[#77736F] block">{t("common.experience")}</span>
-                      <strong className="inline-flex items-center gap-1 text-[#2B2623] mt-0.5">
-                        <Briefcase className="w-3.5 h-3.5 text-[#33394C]" />
+                      <strong className="text-[#2B2623] mt-0.5 block">
                         {pro.experience}
                       </strong>
                     </div>

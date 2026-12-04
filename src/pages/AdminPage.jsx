@@ -1,17 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  ShieldCheck,
-  Building2,
-  Hammer,
-  Store,
-  Inbox,
-  LogOut,
-  ArrowLeft,
-  Trash2,
-  Plus,
-  RefreshCw,
-} from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { useAtelier } from "../context/AtelierContext.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import { formatIDR } from "../data/properties.js";
@@ -149,10 +138,7 @@ export default function AdminPage() {
       <main className="paper-texture min-h-[80vh] flex items-center justify-center px-6 py-16">
         <div className="bg-[#FAF8F3] border border-[#D6C7B0] rounded-2xl p-8 sm:p-10 max-w-md w-full space-y-6">
           <div className="text-center space-y-2">
-            <div className="w-12 h-12 rounded-2xl bg-[#33394C] text-[#F3F0E7] flex items-center justify-center mx-auto mb-3">
-              <ShieldCheck className="w-6 h-6" />
-            </div>
-            <span className="text-xs uppercase tracking-[0.2em] text-[#B85E40] font-semibold">
+            <span className="text-xs uppercase tracking-[0.2em] text-[#B85E40] font-semibold block">
               {t("admin.badge")}
             </span>
             <h1 className="font-serif text-4xl text-[#2B2623]">
@@ -238,11 +224,11 @@ export default function AdminPage() {
   }
 
   const tabs = [
-    { id: "overview", label: t("admin.tabOverview"), icon: ShieldCheck },
-    { id: "properties", label: t("admin.tabProperties"), icon: Building2 },
-    { id: "services", label: t("admin.tabServices"), icon: Hammer },
-    { id: "vendors", label: t("admin.tabVendors"), icon: Store },
-    { id: "inquiries", label: `${t("admin.tabInquiries")} (${totalInquiries})`, icon: Inbox },
+    { id: "overview", label: t("admin.tabOverview") },
+    { id: "properties", label: t("admin.tabProperties") },
+    { id: "services", label: t("admin.tabServices") },
+    { id: "vendors", label: t("admin.tabVendors") },
+    { id: "inquiries", label: `${t("admin.tabInquiries")} (${totalInquiries})` },
   ];
 
   return (
@@ -272,9 +258,8 @@ export default function AdminPage() {
           <button
             type="button"
             onClick={logoutAdmin}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#33394C] text-xs uppercase tracking-[0.14em] font-semibold text-[#33394C] hover:bg-[#33394C] hover:text-[#F3F0E7] transition self-start lg:self-auto cursor-pointer"
+            className="px-5 py-2.5 rounded-full border border-[#33394C] text-xs uppercase tracking-[0.14em] font-semibold text-[#33394C] hover:bg-[#33394C] hover:text-[#F3F0E7] transition self-start lg:self-auto cursor-pointer"
           >
-            <LogOut className="w-4 h-4" />
             {t("admin.logout")}
           </button>
         </div>
@@ -282,20 +267,18 @@ export default function AdminPage() {
         {/* Navigation Tabs */}
         <div className="flex flex-wrap gap-2">
           {tabs.map((tab) => {
-            const Icon = tab.icon;
             const active = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold transition cursor-pointer ${
+                className={`px-4 py-2.5 rounded-full text-xs font-semibold transition cursor-pointer ${
                   active
                     ? "bg-[#33394C] text-[#F3F0E7]"
                     : "bg-[#FAF8F3] border border-[#D6C7B0] text-[#77736F] hover:border-[#B85E40] hover:text-[#2B2623]"
                 }`}
               >
-                <Icon className="w-3.5 h-3.5" />
                 {tab.label}
               </button>
             );
@@ -307,27 +290,23 @@ export default function AdminPage() {
           <div className="space-y-8">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {[
-                { label: t("admin.totalProperties"), value: properties.length, icon: Building2 },
-                { label: t("admin.totalArtisans"), value: professionals.length, icon: Hammer },
-                { label: t("admin.totalVendors"), value: vendors.length, icon: Store },
-                { label: t("admin.totalInquiries"), value: totalInquiries, icon: Inbox },
-              ].map((stat) => {
-                const Icon = stat.icon;
-                return (
-                  <div
-                    key={stat.label}
-                    className="bg-[#FAF8F3] border border-[#D6C7B0] rounded-2xl p-6 space-y-2"
-                  >
-                    <Icon className="w-5 h-5 text-[#B85E40]" />
-                    <p className="text-xs uppercase tracking-[0.16em] text-[#77736F]">
-                      {stat.label}
-                    </p>
-                    <p className="font-serif text-4xl font-semibold text-[#2B2623]">
-                      {stat.value}
-                    </p>
-                  </div>
-                );
-              })}
+                { label: t("admin.totalProperties"), value: properties.length },
+                { label: t("admin.totalArtisans"), value: professionals.length },
+                { label: t("admin.totalVendors"), value: vendors.length },
+                { label: t("admin.totalInquiries"), value: totalInquiries },
+              ].map((stat) => (
+                <div
+                  key={stat.label}
+                  className="bg-[#FAF8F3] border border-[#D6C7B0] rounded-2xl p-6 space-y-2"
+                >
+                  <p className="text-xs uppercase tracking-[0.16em] text-[#77736F]">
+                    {stat.label}
+                  </p>
+                  <p className="font-serif text-4xl font-semibold text-[#2B2623]">
+                    {stat.value}
+                  </p>
+                </div>
+              ))}
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -388,17 +367,15 @@ export default function AdminPage() {
                     <button
                       type="button"
                       onClick={() => togglePropertyStatus(prop.id)}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-[#D6C7B0] text-xs font-semibold text-[#33394C] hover:border-[#B85E40] cursor-pointer"
+                      className="px-3 py-1.5 rounded-full border border-[#D6C7B0] text-xs font-semibold text-[#33394C] hover:border-[#B85E40] cursor-pointer"
                     >
-                      <RefreshCw className="w-3 h-3" />
                       {t("admin.toggleStatus")}
                     </button>
                     <button
                       type="button"
                       onClick={() => deletePropertyListing(prop.id)}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-[#B85E40]/40 text-xs font-semibold text-[#B85E40] hover:bg-[#B85E40] hover:text-[#F3F0E7] cursor-pointer"
+                      className="px-3 py-1.5 rounded-full border border-[#B85E40]/40 text-xs font-semibold text-[#B85E40] hover:bg-[#B85E40] hover:text-[#F3F0E7] cursor-pointer"
                     >
-                      <Trash2 className="w-3 h-3" />
                       {t("admin.delete")}
                     </button>
                   </div>
@@ -410,8 +387,7 @@ export default function AdminPage() {
               onSubmit={handleAddProperty}
               className="lg:col-span-5 bg-[#FAF8F3] border border-[#D6C7B0] rounded-2xl p-7 space-y-4"
             >
-              <h2 className="font-serif text-2xl text-[#2B2623] flex items-center gap-2">
-                <Plus className="w-5 h-5 text-[#B85E40]" />
+              <h2 className="font-serif text-2xl text-[#2B2623]">
                 {t("admin.addProperty")}
               </h2>
               <input
@@ -514,9 +490,8 @@ export default function AdminPage() {
                   <button
                     type="button"
                     onClick={() => deleteProfessionalListing(pro.id)}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-[#B85E40]/40 text-xs font-semibold text-[#B85E40] hover:bg-[#B85E40] hover:text-[#F3F0E7] cursor-pointer shrink-0"
+                    className="px-3 py-1.5 rounded-full border border-[#B85E40]/40 text-xs font-semibold text-[#B85E40] hover:bg-[#B85E40] hover:text-[#F3F0E7] cursor-pointer shrink-0"
                   >
-                    <Trash2 className="w-3 h-3" />
                     {t("admin.delete")}
                   </button>
                 </div>
@@ -527,8 +502,7 @@ export default function AdminPage() {
               onSubmit={handleAddProfessional}
               className="lg:col-span-5 bg-[#FAF8F3] border border-[#D6C7B0] rounded-2xl p-7 space-y-4"
             >
-              <h2 className="font-serif text-2xl text-[#2B2623] flex items-center gap-2">
-                <Plus className="w-5 h-5 text-[#B85E40]" />
+              <h2 className="font-serif text-2xl text-[#2B2623]">
                 {t("admin.addArtisan")}
               </h2>
               <input
@@ -616,9 +590,8 @@ export default function AdminPage() {
                   <button
                     type="button"
                     onClick={() => deleteVendorListing(v.id)}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-[#B85E40]/40 text-xs font-semibold text-[#B85E40] hover:bg-[#B85E40] hover:text-[#F3F0E7] cursor-pointer shrink-0"
+                    className="px-3 py-1.5 rounded-full border border-[#B85E40]/40 text-xs font-semibold text-[#B85E40] hover:bg-[#B85E40] hover:text-[#F3F0E7] cursor-pointer shrink-0"
                   >
-                    <Trash2 className="w-3 h-3" />
                     {t("admin.delete")}
                   </button>
                 </div>
@@ -629,8 +602,7 @@ export default function AdminPage() {
               onSubmit={handleAddVendor}
               className="lg:col-span-5 bg-[#FAF8F3] border border-[#D6C7B0] rounded-2xl p-7 space-y-4"
             >
-              <h2 className="font-serif text-2xl text-[#2B2623] flex items-center gap-2">
-                <Plus className="w-5 h-5 text-[#B85E40]" />
+              <h2 className="font-serif text-2xl text-[#2B2623]">
                 {t("admin.addVendor")}
               </h2>
               <input

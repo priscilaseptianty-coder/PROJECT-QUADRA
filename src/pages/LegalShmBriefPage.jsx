@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowLeft, Scale, ShieldCheck, FileCheck2, Landmark, Check } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { useAtelier } from "../context/AtelierContext.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import { formatIDR } from "../data/properties.js";
@@ -28,7 +28,7 @@ export default function LegalShmBriefPage() {
 
   const legalPillars = [
     {
-      icon: ShieldCheck,
+      num: "01",
       title: pick("SHM & HGB Title Verification", "Verifikasi Sertifikat SHM & HGB"),
       desc: pick(
         "Confirm certificate authenticity at BPN, check ownership lineage, mortgage/hak tanggungan status, and dispute clearance.",
@@ -36,7 +36,7 @@ export default function LegalShmBriefPage() {
       ),
     },
     {
-      icon: FileCheck2,
+      num: "02",
       title: pick("PBG / IMB & Zoning Compliance", "Izin PBG / IMB & Kesesuaian Tata Ruang"),
       desc: pick(
         "Verify building permits (PBG/IMB), setback lines (GSB), KDB/KLB ratios, and residential/commercial zoning.",
@@ -44,7 +44,7 @@ export default function LegalShmBriefPage() {
       ),
     },
     {
-      icon: Landmark,
+      num: "03",
       title: pick("PPJB, AJB & Balik Nama Flow", "Alur PPJB, AJB & Balik Nama"),
       desc: pick(
         "Structured milestone guidance with a licensed PPAT/Notary from booking fee and PPJB through final AJB deed signing.",
@@ -134,8 +134,7 @@ export default function LegalShmBriefPage() {
 
         {/* Header */}
         <section className="max-w-3xl space-y-3">
-          <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-[#B85E40] font-semibold">
-            <Scale className="w-4 h-4" />
+          <span className="text-xs uppercase tracking-[0.24em] text-[#B85E40] font-semibold block">
             {t("legal.badge")}
           </span>
           <h1 className="font-serif text-4xl sm:text-6xl text-[#2B2623]">
@@ -185,27 +184,22 @@ export default function LegalShmBriefPage() {
                 {t("legal.guideTitle")}
               </h2>
               <div className="space-y-4">
-                {legalPillars.map((pillar) => {
-                  const Icon = pillar.icon;
-                  return (
-                    <div
-                      key={pillar.title}
-                      className="bg-[#FAF8F3] border border-[#D6C7B0] rounded-2xl p-6 flex items-start gap-4"
-                    >
-                      <div className="w-10 h-10 rounded-xl bg-[#33394C] text-[#F3F0E7] flex items-center justify-center shrink-0">
-                        <Icon className="w-5 h-5" />
-                      </div>
-                      <div>
-                        <h3 className="font-serif text-2xl text-[#2B2623]">
-                          {pillar.title}
-                        </h3>
-                        <p className="text-sm text-[#77736F] leading-relaxed mt-1">
-                          {pillar.desc}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
+                {legalPillars.map((pillar) => (
+                  <div
+                    key={pillar.title}
+                    className="bg-[#FAF8F3] border border-[#D6C7B0] rounded-2xl p-6 space-y-1.5"
+                  >
+                    <span className="text-xs tracking-[0.2em] font-semibold text-[#B85E40]">
+                      {pillar.num}
+                    </span>
+                    <h3 className="font-serif text-2xl text-[#2B2623]">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-sm text-[#77736F] leading-relaxed">
+                      {pillar.desc}
+                    </p>
+                  </div>
+                ))}
               </div>
             </section>
 
@@ -216,7 +210,7 @@ export default function LegalShmBriefPage() {
               <div className="space-y-3">
                 {docChecklist.map((doc) => (
                   <div key={doc} className="flex items-start gap-2.5 text-sm text-[#2B2623]">
-                    <Check className="w-4 h-4 text-[#B85E40] mt-0.5 shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#B85E40] mt-2 shrink-0" />
                     <span>{doc}</span>
                   </div>
                 ))}

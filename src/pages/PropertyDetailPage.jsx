@@ -1,20 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
-import {
-  ArrowLeft,
-  ArrowRight,
-  MapPin,
-  BedDouble,
-  Bath,
-  Maximize2,
-  Calendar,
-  Phone,
-  Mail,
-  Check,
-  X,
-  Compass,
-  Scale,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, MapPin, Phone, Mail, X } from "lucide-react";
 import { useAtelier } from "../context/AtelierContext.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import { formatIDR } from "../data/properties.js";
@@ -117,8 +103,7 @@ export default function PropertyDetailPage() {
               <h1 className="font-serif text-4xl sm:text-5xl text-[#2B2623] mb-2">
                 {property.title}
               </h1>
-              <p className="flex items-center gap-2 text-sm text-[#77736F] mb-6">
-                <MapPin className="w-4 h-4 text-[#B85E40]" />
+              <p className="text-sm text-[#77736F] mb-6">
                 {property.location}
               </p>
 
@@ -131,8 +116,7 @@ export default function PropertyDetailPage() {
                   <span className="text-xs text-[#77736F] block">
                     {t("properties.building")}
                   </span>
-                  <strong className="flex items-center gap-1.5 text-lg text-[#2B2623] mt-1">
-                    <Maximize2 className="w-4 h-4 text-[#B85E40]" />
+                  <strong className="text-lg text-[#2B2623] mt-1 block">
                     {property.buildingArea} m²
                   </strong>
                 </div>
@@ -148,8 +132,7 @@ export default function PropertyDetailPage() {
                   <span className="text-xs text-[#77736F] block">
                     {t("properties.bedrooms")}
                   </span>
-                  <strong className="flex items-center gap-1.5 text-lg text-[#2B2623] mt-1">
-                    <BedDouble className="w-4 h-4 text-[#B85E40]" />
+                  <strong className="text-lg text-[#2B2623] mt-1 block">
                     {property.bedrooms}
                   </strong>
                 </div>
@@ -157,8 +140,7 @@ export default function PropertyDetailPage() {
                   <span className="text-xs text-[#77736F] block">
                     {t("properties.bathrooms")}
                   </span>
-                  <strong className="flex items-center gap-1.5 text-lg text-[#2B2623] mt-1">
-                    <Bath className="w-4 h-4 text-[#B85E40]" />
+                  <strong className="text-lg text-[#2B2623] mt-1 block">
                     {property.bathrooms}
                   </strong>
                 </div>
@@ -176,7 +158,7 @@ export default function PropertyDetailPage() {
                     key={feat}
                     className="flex items-center gap-2.5 text-sm text-[#2B2623]"
                   >
-                    <Check className="w-4 h-4 text-[#B85E40] shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#B85E40] shrink-0" />
                     <span>{feat}</span>
                   </div>
                 ))}
@@ -200,10 +182,10 @@ export default function PropertyDetailPage() {
                   to={`/architect-consult?propertyId=${property.id}`}
                   className="group bg-[#FAF8F3] border border-[#D6C7B0] rounded-2xl p-7 flex flex-col justify-between gap-5 hover:border-[#B85E40] transition"
                 >
-                  <div className="space-y-3">
-                    <div className="w-11 h-11 rounded-xl bg-[#33394C] text-[#F3F0E7] flex items-center justify-center group-hover:bg-[#B85E40] transition">
-                      <Compass className="w-5 h-5" />
-                    </div>
+                  <div className="space-y-2">
+                    <span className="text-[11px] uppercase tracking-[0.18em] text-[#B85E40] font-semibold">
+                      {t("architect.badge")}
+                    </span>
                     <h3 className="font-serif text-2xl text-[#2B2623]">
                       {t("kpr.architectTitle")}
                     </h3>
@@ -221,10 +203,10 @@ export default function PropertyDetailPage() {
                   to={`/legal-shm-brief?propertyId=${property.id}`}
                   className="group bg-[#FAF8F3] border border-[#D6C7B0] rounded-2xl p-7 flex flex-col justify-between gap-5 hover:border-[#B85E40] transition"
                 >
-                  <div className="space-y-3">
-                    <div className="w-11 h-11 rounded-xl bg-[#33394C] text-[#F3F0E7] flex items-center justify-center group-hover:bg-[#B85E40] transition">
-                      <Scale className="w-5 h-5" />
-                    </div>
+                  <div className="space-y-2">
+                    <span className="text-[11px] uppercase tracking-[0.18em] text-[#B85E40] font-semibold">
+                      {t("legal.badge")}
+                    </span>
                     <h3 className="font-serif text-2xl text-[#2B2623]">
                       {t("kpr.legalTitle")}
                     </h3>
@@ -296,7 +278,6 @@ export default function PropertyDetailPage() {
               onClick={() => setVisitOpen(true)}
               className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full bg-[#33394C] text-[#F3F0E7] text-xs uppercase tracking-[0.16em] font-semibold hover:bg-[#B85E40] transition cursor-pointer"
             >
-              <Calendar className="w-4 h-4" />
               {t("properties.scheduleVisit")}
             </button>
 

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { ArrowLeft, Compass, Check, Layers, Ruler, SunMedium, FileSpreadsheet } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { useAtelier } from "../context/AtelierContext.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import { formatIDR } from "../data/properties.js";
@@ -29,7 +29,7 @@ export default function ArchitectConsultPage() {
 
   const focusAreas = [
     {
-      icon: Ruler,
+      num: "01",
       title: pick("Spatial & Layout Review", "Review Tata Ruang & Denah"),
       desc: pick(
         "Optimize room flow, natural sightlines, and expansion potential before committing to purchase or renovation.",
@@ -37,7 +37,7 @@ export default function ArchitectConsultPage() {
       ),
     },
     {
-      icon: SunMedium,
+      num: "02",
       title: pick("Tropical Passive Cooling", "Penghawaan & Pencahayaan Tropis"),
       desc: pick(
         "Assess sun orientation, cross-ventilation, overhang shading, and moisture resilience for Indonesia's climate.",
@@ -45,7 +45,7 @@ export default function ArchitectConsultPage() {
       ),
     },
     {
-      icon: Layers,
+      num: "03",
       title: pick("Structural & MEP Feasibility", "Kelayakan Struktur & MEP"),
       desc: pick(
         "Evaluate existing columns, roof trusses, drainage slopes, and electrical/plumbing upgrade paths.",
@@ -53,7 +53,7 @@ export default function ArchitectConsultPage() {
       ),
     },
     {
-      icon: FileSpreadsheet,
+      num: "04",
       title: pick("Preliminary RAB Estimation", "Estimasi Awal RAB Pembangunan"),
       desc: pick(
         "Receive realistic material and labor budget ranges tailored to your target finishing tier.",
@@ -123,8 +123,7 @@ export default function ArchitectConsultPage() {
 
         {/* Header */}
         <section className="max-w-3xl space-y-3">
-          <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-[#B85E40] font-semibold">
-            <Compass className="w-4 h-4" />
+          <span className="text-xs uppercase tracking-[0.24em] text-[#B85E40] font-semibold block">
             {t("architect.badge")}
           </span>
           <h1 className="font-serif text-4xl sm:text-6xl text-[#2B2623]">
@@ -174,23 +173,22 @@ export default function ArchitectConsultPage() {
                 {t("architect.packagesTitle")}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                {focusAreas.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <div
-                      key={item.title}
-                      className="bg-[#FAF8F3] border border-[#D6C7B0] rounded-2xl p-6 space-y-2.5"
-                    >
-                      <Icon className="w-5 h-5 text-[#B85E40]" />
-                      <h3 className="font-serif text-2xl text-[#2B2623]">
-                        {item.title}
-                      </h3>
-                      <p className="text-xs text-[#77736F] leading-relaxed">
-                        {item.desc}
-                      </p>
-                    </div>
-                  );
-                })}
+                {focusAreas.map((item) => (
+                  <div
+                    key={item.title}
+                    className="bg-[#FAF8F3] border border-[#D6C7B0] rounded-2xl p-6 space-y-2.5"
+                  >
+                    <span className="text-xs tracking-[0.2em] font-semibold text-[#B85E40]">
+                      {item.num}
+                    </span>
+                    <h3 className="font-serif text-2xl text-[#2B2623]">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-[#77736F] leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+                ))}
               </div>
             </section>
 
@@ -201,7 +199,7 @@ export default function ArchitectConsultPage() {
               <div className="space-y-3">
                 {deliverables.map((line) => (
                   <div key={line} className="flex items-start gap-2.5 text-sm text-[#2B2623]">
-                    <Check className="w-4 h-4 text-[#B85E40] mt-0.5 shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#B85E40] mt-2 shrink-0" />
                     <span>{line}</span>
                   </div>
                 ))}

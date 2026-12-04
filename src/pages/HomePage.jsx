@@ -1,12 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import {
-  ArrowRight,
-  ShieldCheck,
-  Compass,
-  CheckCircle2,
-  Sparkles,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useAtelier } from "../context/AtelierContext.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import ContactButtons from "../components/ContactButtons.jsx";
@@ -68,22 +62,22 @@ export default function HomePage() {
 
   const commitments = [
     {
-      icon: ShieldCheck,
+      num: "01",
       title: t("home.why1Title"),
       desc: t("home.why1Desc"),
     },
     {
-      icon: CheckCircle2,
+      num: "02",
       title: t("home.why2Title"),
       desc: t("home.why2Desc"),
     },
     {
-      icon: Sparkles,
+      num: "03",
       title: t("home.why3Title"),
       desc: t("home.why3Desc"),
     },
     {
-      icon: Compass,
+      num: "04",
       title: t("home.why4Title"),
       desc: t("home.why4Desc"),
     },
@@ -240,21 +234,20 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {commitments.map((feat) => {
-              const Icon = feat.icon;
-              return (
-                <div
-                  key={feat.title}
-                  className="bg-[#F3F0E7]/10 backdrop-blur-xs border border-[#F3F0E7]/20 rounded-2xl p-6 space-y-2"
-                >
-                  <Icon className="w-5 h-5 text-[#D6C7B0]" />
-                  <h3 className="font-serif text-2xl">{feat.title}</h3>
-                  <p className="text-xs text-[#F3F0E7]/85 leading-relaxed">
-                    {feat.desc}
-                  </p>
-                </div>
-              );
-            })}
+            {commitments.map((feat) => (
+              <div
+                key={feat.title}
+                className="bg-[#F3F0E7]/10 backdrop-blur-xs border border-[#F3F0E7]/20 rounded-2xl p-6 space-y-2"
+              >
+                <span className="text-xs tracking-[0.2em] font-semibold text-[#D6C7B0]">
+                  {feat.num}
+                </span>
+                <h3 className="font-serif text-2xl">{feat.title}</h3>
+                <p className="text-xs text-[#F3F0E7]/85 leading-relaxed">
+                  {feat.desc}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

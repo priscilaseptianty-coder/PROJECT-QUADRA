@@ -1,5 +1,4 @@
 import { useState, useMemo } from "react";
-import { Calculator } from "lucide-react";
 import { formatIDR } from "../data/properties.js";
 import { useLanguage } from "../context/LanguageContext.jsx";
 
@@ -61,8 +60,7 @@ export default function KprCalculator({ initialPrice = 5000000000, isRent = fals
     <section className="bg-[#FAF8F3] border border-[#D6C7B0] rounded-2xl p-8 space-y-7">
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.2em] text-[#B85E40] font-semibold">
-            <Calculator className="w-3.5 h-3.5" />
+          <span className="text-xs uppercase tracking-[0.2em] text-[#B85E40] font-semibold">
             {t("kpr.badge")}
           </span>
           <h2 className="font-serif text-3xl text-[#2B2623] mt-1">

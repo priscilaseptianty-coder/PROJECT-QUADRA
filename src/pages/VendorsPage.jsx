@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Search, MapPin, Star, Clock, ArrowRight, Package } from "lucide-react";
+import { Search, ArrowRight } from "lucide-react";
 import { VENDOR_CATEGORIES } from "../data/vendors.js";
 import { useAtelier } from "../context/AtelierContext.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
@@ -105,9 +105,8 @@ export default function VendorsPage() {
                 <div className="p-6 space-y-4">
                   <div>
                     <div className="flex items-center justify-between gap-2 text-xs text-[#77736F] mb-1">
-                      <span className="inline-flex items-center gap-1">
-                        <Star className="w-3.5 h-3.5 text-[#B85E40] fill-[#B85E40]" />
-                        <strong className="text-[#2B2623]">{vendor.rating}</strong> ({vendor.reviews})
+                      <span>
+                        <strong className="text-[#2B2623]">★ {vendor.rating}</strong> ({vendor.reviews})
                       </span>
                       <span>
                         {t("vendors.established")} {vendor.established}
@@ -116,8 +115,7 @@ export default function VendorsPage() {
                     <h2 className="font-serif text-2xl text-[#2B2623]">
                       {vendor.name}
                     </h2>
-                    <p className="flex items-center gap-1.5 text-xs text-[#77736F] mt-1">
-                      <MapPin className="w-3.5 h-3.5 text-[#B85E40]" />
+                    <p className="text-xs text-[#77736F] mt-1">
                       {vendor.location}
                     </p>
                   </div>
@@ -131,10 +129,9 @@ export default function VendorsPage() {
                     {(vendor.catalog || []).slice(0, 2).map((item) => (
                       <span
                         key={item.name}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F3F0E7] border border-[#D6C7B0]/80 text-[11px] text-[#33394C]"
+                        className="px-2.5 py-1 rounded-lg bg-[#F3F0E7] border border-[#D6C7B0]/80 text-[11px] text-[#33394C] truncate max-w-[200px]"
                       >
-                        <Package className="w-3 h-3 text-[#B85E40]" />
-                        <span className="truncate max-w-[180px]">{item.name}</span>
+                        {item.name}
                       </span>
                     ))}
                   </div>
@@ -142,12 +139,9 @@ export default function VendorsPage() {
               </div>
 
               <div className="px-6 pb-6 pt-4 border-t border-[#D6C7B0]/60 flex items-center justify-between gap-3">
-                <div className="text-xs text-[#77736F]">
-                  <span className="inline-flex items-center gap-1">
-                    <Clock className="w-3.5 h-3.5 text-[#B85E40]" />
-                    {pick(vendor.leadTime)}
-                  </span>
-                </div>
+                <span className="text-xs text-[#77736F]">
+                  {pick(vendor.leadTime)}
+                </span>
                 <Link
                   to={`/vendors/${vendor.id}`}
                   className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#33394C] text-[#F3F0E7] text-xs uppercase tracking-[0.14em] font-semibold hover:bg-[#B85E40] transition shrink-0"

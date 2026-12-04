@@ -1,18 +1,6 @@
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import {
-  ArrowLeft,
-  MapPin,
-  Star,
-  Clock,
-  ShieldCheck,
-  Package,
-  Award,
-  Phone,
-  Mail,
-  Building2,
-  Check,
-} from "lucide-react";
+import { ArrowLeft, MapPin, Phone, Mail } from "lucide-react";
 import { useAtelier } from "../context/AtelierContext.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 
@@ -84,17 +72,15 @@ export default function VendorDetailPage() {
                 <span className="px-3 py-1 rounded-full bg-[#B85E40]/15 text-[#B85E40] text-xs uppercase tracking-[0.16em] font-semibold">
                   {pick(vendor.categoryLabel)}
                 </span>
-                <span className="inline-flex items-center gap-1 text-xs text-[#2B2623] font-semibold">
-                  <Star className="w-3.5 h-3.5 text-[#B85E40] fill-[#B85E40]" />
-                  {vendor.rating} ({vendor.reviews} {t("common.reviews")})
+                <span className="text-xs text-[#2B2623] font-semibold">
+                  ★ {vendor.rating} ({vendor.reviews} {t("common.reviews")})
                 </span>
               </div>
               <h1 className="font-serif text-4xl sm:text-5xl text-[#2B2623]">
                 {vendor.name}
               </h1>
               <p className="text-base text-[#77736F]">{pick(vendor.tagline)}</p>
-              <p className="flex items-center gap-2 text-sm text-[#33394C] pt-1">
-                <MapPin className="w-4 h-4 text-[#B85E40]" />
+              <p className="text-sm text-[#33394C] pt-1">
                 {vendor.location} · {t("vendors.established")} {vendor.established}
               </p>
             </div>
@@ -108,8 +94,7 @@ export default function VendorDetailPage() {
               </div>
               <div>
                 <span className="text-[#77736F] block">{t("vendors.leadTime")}</span>
-                <strong className="inline-flex items-center gap-1 text-sm text-[#2B2623] mt-1">
-                  <Clock className="w-3.5 h-3.5 text-[#B85E40]" />
+                <strong className="text-sm text-[#2B2623] mt-1 block">
                   {pick(vendor.leadTime)}
                 </strong>
               </div>
@@ -139,16 +124,14 @@ export default function VendorDetailPage() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-[#D6C7B0]">
                 <div className="rounded-xl bg-[#F3F0E7] border border-[#D6C7B0]/80 p-5 space-y-1.5">
-                  <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-[#B85E40] font-semibold">
-                    <ShieldCheck className="w-4 h-4" />
+                  <span className="text-xs uppercase tracking-[0.14em] text-[#B85E40] font-semibold block">
                     {t("vendors.warranty")}
                   </span>
                   <p className="text-sm text-[#2B2623]">{pick(vendor.warranty)}</p>
                 </div>
 
                 <div className="rounded-xl bg-[#F3F0E7] border border-[#D6C7B0]/80 p-5 space-y-2">
-                  <span className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] text-[#B85E40] font-semibold">
-                    <Award className="w-4 h-4" />
+                  <span className="text-xs uppercase tracking-[0.14em] text-[#B85E40] font-semibold block">
                     {t("vendors.certifications")}
                   </span>
                   <div className="flex flex-wrap gap-1.5">
@@ -167,7 +150,7 @@ export default function VendorDetailPage() {
               <div className="space-y-3 pt-2">
                 {highlights.map((item) => (
                   <div key={item} className="flex items-start gap-2.5 text-sm text-[#2B2623]">
-                    <Check className="w-4 h-4 text-[#B85E40] mt-0.5 shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#B85E40] mt-2 shrink-0" />
                     <span>{item}</span>
                   </div>
                 ))}
@@ -186,8 +169,7 @@ export default function VendorDetailPage() {
                     className="rounded-xl bg-[#F3F0E7] border border-[#D6C7B0] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                   >
                     <div className="space-y-1">
-                      <h3 className="font-serif text-2xl text-[#2B2623] flex items-center gap-2">
-                        <Package className="w-4 h-4 text-[#B85E40] shrink-0" />
+                      <h3 className="font-serif text-2xl text-[#2B2623]">
                         {item.name}
                       </h3>
                       <p className="text-xs text-[#77736F]">
@@ -219,9 +201,10 @@ export default function VendorDetailPage() {
                     key={proj}
                     className="rounded-xl bg-[#F3F0E7] border border-[#D6C7B0] p-4 space-y-1"
                   >
-                    <Building2 className="w-4 h-4 text-[#B85E40]" />
+                    <span className="text-[11px] uppercase tracking-[0.14em] text-[#B85E40] font-semibold">
+                      {pick(vendor.categoryLabel)}
+                    </span>
                     <p className="font-serif text-xl text-[#2B2623]">{proj}</p>
-                    <span className="text-xs text-[#77736F]">{pick(vendor.categoryLabel)}</span>
                   </div>
                 ))}
               </div>

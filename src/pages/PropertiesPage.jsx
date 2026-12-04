@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Search, MapPin, BedDouble, Maximize2 } from "lucide-react";
+import { Search } from "lucide-react";
 import { useAtelier } from "../context/AtelierContext.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import { formatIDR } from "../data/properties.js";
@@ -226,26 +226,19 @@ export default function PropertiesPage() {
                     <h2 className="font-serif text-2xl text-[#2B2623] mt-1">
                       {prop.title}
                     </h2>
-                    <p className="flex items-center gap-1.5 text-sm text-[#77736F] mt-1">
-                      <MapPin className="w-3.5 h-3.5 text-[#B85E40]" />
+                    <p className="text-sm text-[#77736F] mt-1">
                       {prop.location}
                     </p>
                   </div>
 
                   <div className="grid grid-cols-3 gap-2 py-3 border-y border-[#D6C7B0]/70 text-xs text-[#77736F]">
-                    <div className="flex items-center gap-1">
-                      <Maximize2 className="w-3.5 h-3.5 text-[#33394C]" />
-                      <span>{prop.buildingArea}m²</span>
-                    </div>
+                    <span>{prop.buildingArea} m²</span>
                     <span>
-                      {t("properties.landArea").split(" ")[0]} {prop.landArea}m²
+                      {t("properties.landArea").split(" ")[0]} {prop.landArea} m²
                     </span>
-                    <div className="flex items-center gap-1">
-                      <BedDouble className="w-3.5 h-3.5 text-[#33394C]" />
-                      <span>
-                        {prop.bedrooms} {t("properties.bedrooms").split(" ")[0]}
-                      </span>
-                    </div>
+                    <span>
+                      {prop.bedrooms} {t("properties.bedrooms").split(" ")[0]}
+                    </span>
                   </div>
 
                   <div className="flex items-center justify-between gap-3">

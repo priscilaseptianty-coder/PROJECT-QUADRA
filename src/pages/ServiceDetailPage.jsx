@@ -1,15 +1,6 @@
 import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import {
-  ArrowLeft,
-  MapPin,
-  Star,
-  Briefcase,
-  Check,
-  Clock,
-  Phone,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { SERVICE_CATEGORY_LABELS } from "../data/services.js";
 import { useAtelier } from "../context/AtelierContext.jsx";
 import { useLanguage } from "../context/LanguageContext.jsx";
@@ -94,8 +85,7 @@ export default function ServiceDetailPage() {
                   <h1 className="font-serif text-4xl sm:text-5xl text-[#2B2623]">
                     {pro.name}
                   </h1>
-                  <p className="flex items-center gap-2 text-sm text-[#77736F]">
-                    <MapPin className="w-4 h-4 text-[#B85E40]" />
+                  <p className="text-sm text-[#77736F]">
                     {pro.location}
                   </p>
                 </div>
@@ -104,15 +94,13 @@ export default function ServiceDetailPage() {
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-8 border-t border-[#D6C7B0]">
                 <div>
                   <span className="text-xs text-[#77736F] block">{t("common.rating")}</span>
-                  <strong className="flex items-center gap-1.5 text-lg text-[#2B2623] mt-1">
-                    <Star className="w-4 h-4 text-[#B85E40] fill-[#B85E40]" />
-                    {pro.rating} ({pro.reviews})
+                  <strong className="text-lg text-[#2B2623] mt-1 block">
+                    ★ {pro.rating} ({pro.reviews})
                   </strong>
                 </div>
                 <div>
                   <span className="text-xs text-[#77736F] block">{t("common.experience")}</span>
-                  <strong className="flex items-center gap-1.5 text-lg text-[#2B2623] mt-1">
-                    <Briefcase className="w-4 h-4 text-[#B85E40]" />
+                  <strong className="text-lg text-[#2B2623] mt-1 block">
                     {pro.experience}
                   </strong>
                 </div>
@@ -149,7 +137,7 @@ export default function ServiceDetailPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   {specialties.map((item) => (
                     <div key={item} className="flex items-start gap-2.5 text-sm text-[#2B2623]">
-                      <Check className="w-4 h-4 text-[#B85E40] mt-0.5 shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#B85E40] mt-2 shrink-0" />
                       <span>{item}</span>
                     </div>
                   ))}
@@ -166,11 +154,12 @@ export default function ServiceDetailPage() {
                 {(pro.portfolio || []).map((proj) => (
                   <div
                     key={proj}
-                    className="rounded-xl bg-[#F3F0E7] border border-[#D6C7B0] p-5 space-y-2"
+                    className="rounded-xl bg-[#F3F0E7] border border-[#D6C7B0] p-5 space-y-1.5"
                   >
-                    <ShieldCheck className="w-5 h-5 text-[#B85E40]" />
+                    <span className="text-[11px] uppercase tracking-[0.14em] text-[#B85E40] font-semibold">
+                      {catLabel}
+                    </span>
                     <h3 className="font-serif text-xl text-[#2B2623]">{proj}</h3>
-                    <p className="text-xs text-[#77736F]">{catLabel}</p>
                   </div>
                 ))}
               </div>
@@ -186,15 +175,9 @@ export default function ServiceDetailPage() {
               <p className="font-serif text-3xl font-semibold text-[#2B2623] mt-1">
                 {pro.estimatedRate}
               </p>
-              <div className="mt-3 space-y-1.5 text-xs text-[#77736F]">
-                <p className="flex items-center gap-2">
-                  <Clock className="w-3.5 h-3.5 text-[#B85E40]" />
-                  {pick(pro.responseTime)}
-                </p>
-                <p className="flex items-center gap-2">
-                  <Phone className="w-3.5 h-3.5 text-[#B85E40]" />
-                  {pro.phone}
-                </p>
+              <div className="mt-3 space-y-1 text-xs text-[#77736F]">
+                <p>{pick(pro.responseTime)}</p>
+                <p>{pro.phone}</p>
               </div>
             </div>
 
