@@ -13,8 +13,8 @@ export default function AboutPage() {
           </h1>
           <p className="text-base sm:text-lg text-[#77736F] max-w-2xl mx-auto leading-relaxed">
             Founded in Bali and Jakarta, ATELIER PROPERTY unites curated real
-            estate, vetted construction professionals, and architectural
-            material suppliers inside one serene ecosystem.
+            estate, vetted construction professionals, and end-to-end project
+            management inside one serene ecosystem.
           </p>
         </div>
 
@@ -35,8 +35,8 @@ export default function AboutPage() {
               text: "From structural engineers to master teak carpenters, we connect you with proven craftspeople.",
             },
             {
-              title: "Transparent Materials",
-              text: "Compare pricing across trusted building stores and track site deliveries effortlessly.",
+              title: "Managed Projects",
+              text: "Plan RAB budgets, construction timelines, and site progress updates effortlessly in one studio.",
             },
           ].map((item) => (
             <div

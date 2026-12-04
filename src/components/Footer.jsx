@@ -25,8 +25,8 @@ export default function Footer() {
             </h3>
             <p className="text-sm text-[#D6C7B0] leading-relaxed">
               An integrated luxury tropical architecture ecosystem uniting curated
-              properties, trusted construction artisans, and architectural
-              materials.
+              properties, trusted construction artisans, and guided project
+              management.
             </p>
             <div className="flex items-center gap-3 pt-2">
               <a
@@ -67,7 +67,6 @@ export default function Footer() {
             <ul className="space-y-3 text-sm text-[#F3F0E7]/85">
               <li><Link to="/properties" className="hover:text-[#B85E40] transition">Properties</Link></li>
               <li><Link to="/services" className="hover:text-[#B85E40] transition">Construction Services</Link></li>
-              <li><Link to="/materials" className="hover:text-[#B85E40] transition">Building Materials</Link></li>
               <li><Link to="/projects" className="hover:text-[#B85E40] transition">Project Management</Link></li>
               <li><Link to="/articles" className="hover:text-[#B85E40] transition">Articles &amp; Journal</Link></li>
               <li><Link to="/about" className="hover:text-[#B85E40] transition">About Us</Link></li>

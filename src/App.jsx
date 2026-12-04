@@ -6,9 +6,6 @@ import HomePage from "./pages/HomePage.jsx";
 import PropertiesPage from "./pages/PropertiesPage.jsx";
 import PropertyDetailPage from "./pages/PropertyDetailPage.jsx";
 import ServicesPage from "./pages/ServicesPage.jsx";
-import MaterialsPage from "./pages/MaterialsPage.jsx";
-import MaterialDetailPage from "./pages/MaterialDetailPage.jsx";
-import CartPage from "./pages/CartPage.jsx";
 import ProjectsPage from "./pages/ProjectsPage.jsx";
 import DashboardPage from "./pages/DashboardPage.jsx";
 import { ArticlesPage, ArticleDetailPage } from "./pages/ArticlesPage.jsx";
@@ -28,9 +25,6 @@ function AppShell() {
           <Route path="/properties" element={<PropertiesPage />} />
           <Route path="/properties/:id" element={<PropertyDetailPage />} />
           <Route path="/services" element={<ServicesPage />} />
-          <Route path="/materials" element={<MaterialsPage />} />
-          <Route path="/materials/:id" element={<MaterialDetailPage />} />
-          <Route path="/cart" element={<CartPage />} />
           <Route path="/projects" element={<ProjectsPage />} />
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/articles" element={<ArticlesPage />} />

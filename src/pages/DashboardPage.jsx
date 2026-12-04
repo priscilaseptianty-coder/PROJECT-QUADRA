@@ -7,7 +7,6 @@ const ROLES = [
   { id: "customer", label: "Customer Dashboard" },
   { id: "owner", label: "Property Owner" },
   { id: "contractor", label: "Contractor / Worker" },
-  { id: "store", label: "Building Store" },
   { id: "admin", label: "Admin Dashboard" },
 ];
 
@@ -17,15 +16,12 @@ export default function DashboardPage() {
     switchRole,
     updateProfile,
     properties,
-    materials,
     professionals,
     wishlist,
-    orders,
     projects,
     visitRequests,
     quoteRequests,
     addPropertyListing,
-    addMaterialListing,
   } = useAtelier();
 
   const role = user?.role || "customer";
@@ -48,17 +44,6 @@ export default function DashboardPage() {
     description: "New curated tropical property.",
   });
 
-  const [newMat, setNewMat] = useState({
-    name: "",
-    category: "Tiles & Flooring",
-    price: 250000,
-    unit: "m²",
-    storeName: "Atelier Partner Store",
-    storeLocation: "Bali",
-    stock: 100,
-    description: "Verified architectural material.",
-  });
-
   const savedProperties = properties.filter((p) => wishlist.includes(p.id));
 
   function handleSaveProfile(e) {
@@ -79,16 +64,6 @@ export default function DashboardPage() {
     setNewListing({ ...newListing, title: "", location: "" });
   }
 
-  function handlePublishMaterial(e) {
-    e.preventDefault();
-    addMaterialListing({
-      ...newMat,
-      price: Number(newMat.price),
-      stock: Number(newMat.stock),
-    });
-    setNewMat({ ...newMat, name: "" });
-  }
-
   return (
     <main className="paper-texture min-h-screen py-16 px-6 sm:px-8">
       <div className="max-w-7xl mx-auto space-y-10">
@@ -98,7 +73,7 @@ export default function DashboardPage() {
               Integrated Ecosystem Portal
             </span>
             <h1 className="font-serif text-4xl sm:text-5xl text-[#2B2623] mt-2">
-              {ROLES.find((r) => r.id === role)?.label}
+              {ROLES.find((r) => r.id === role)?.label || "Customer Dashboard"}
             </h1>
           </div>
 
@@ -187,24 +162,22 @@ export default function DashboardPage() {
 
             <section className="bg-[#FAF8F3] border border-[#D6C7B0] rounded-2xl p-7 space-y-4">
               <h2 className="font-serif text-2xl text-[#2B2623]">
-                Material Order History ({orders.length})
+                Active Projects ({projects.length})
               </h2>
-              {orders.map((ord) => (
-                <div
-                  key={ord.id}
-                  className="flex items-center justify-between p-3 rounded-xl bg-[#F3F0E7] border border-[#D6C7B0]/60 text-sm"
+              {projects.map((proj) => (
+                <Link
+                  key={proj.id}
+                  to="/projects"
+                  className="flex items-center justify-between p-3 rounded-xl bg-[#F3F0E7] border border-[#D6C7B0]/60 hover:border-[#B85E40] text-sm"
                 >
                   <div>
-                    <strong className="block">{ord.id}</strong>
-                    <span className="text-xs text-[#77736F]">{ord.date}</span>
+                    <strong className="block text-[#2B2623]">{proj.name}</strong>
+                    <span className="text-xs text-[#77736F]">{proj.location}</span>
                   </div>
-                  <div className="text-right">
-                    <strong className="block">
-                      IDR {new Intl.NumberFormat("id-ID").format(ord.total)}
-                    </strong>
-                    <span className="text-xs text-[#B85E40]">{ord.status}</span>
-                  </div>
-                </div>
+                  <span className="text-xs text-[#B85E40] font-semibold">
+                    {proj.progress}% Complete
+                  </span>
+                </Link>
               ))}
             </section>
           </div>
@@ -287,64 +260,11 @@ export default function DashboardPage() {
           </section>
         )}
 
-        {role === "store" && (
-          <section className="bg-[#FAF8F3] border border-[#D6C7B0] rounded-2xl p-7 space-y-5">
-            <h2 className="font-serif text-2xl text-[#2B2623]">
-              Add Building Material Product
-            </h2>
-            <form
-              onSubmit={handlePublishMaterial}
-              className="grid grid-cols-1 sm:grid-cols-4 gap-4"
-            >
-              <input
-                type="text"
-                required
-                placeholder="Material Name"
-                value={newMat.name}
-                onChange={(e) =>
-                  setNewMat((p) => ({ ...p, name: e.target.value }))
-                }
-                className="px-4 py-2.5 rounded-xl bg-[#F3F0E7] border border-[#D6C7B0] text-sm"
-              />
-              <input
-                type="number"
-                required
-                placeholder="Price (IDR)"
-                value={newMat.price}
-                onChange={(e) =>
-                  setNewMat((p) => ({ ...p, price: e.target.value }))
-                }
-                className="px-4 py-2.5 rounded-xl bg-[#F3F0E7] border border-[#D6C7B0] text-sm"
-              />
-              <input
-                type="number"
-                required
-                placeholder="Stock"
-                value={newMat.stock}
-                onChange={(e) =>
-                  setNewMat((p) => ({ ...p, stock: e.target.value }))
-                }
-                className="px-4 py-2.5 rounded-xl bg-[#F3F0E7] border border-[#D6C7B0] text-sm"
-              />
-              <button
-                type="submit"
-                className="py-2.5 rounded-xl bg-[#B85E40] text-[#F3F0E7] text-xs uppercase tracking-[0.14em] font-semibold cursor-pointer"
-              >
-                Add Material
-              </button>
-            </form>
-            <p className="text-xs text-[#77736F]">
-              Total Catalog Items: {materials.length}
-            </p>
-          </section>
-        )}
-
         {role === "admin" && (
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             {[
               { label: "Verified Properties", val: properties.length },
               { label: "Registered Artisans", val: professionals.length },
-              { label: "Material SKUs", val: materials.length },
               { label: "Active Projects", val: projects.length },
             ].map((stat) => (
               <div

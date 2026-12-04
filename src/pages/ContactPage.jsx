@@ -88,7 +88,6 @@ export default function ContactPage() {
               >
                 <option>Property Inquiry</option>
                 <option>Construction &amp; Renovation</option>
-                <option>Building Materials</option>
                 <option>Partnership</option>
               </select>
               <textarea

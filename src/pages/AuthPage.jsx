@@ -91,7 +91,6 @@ export default function AuthPage() {
             <option value="customer">Customer</option>
             <option value="owner">Property Owner</option>
             <option value="contractor">Contractor / Worker</option>
-            <option value="store">Building Store</option>
             <option value="admin">Admin</option>
           </select>
           <button

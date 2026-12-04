@@ -1,13 +1,12 @@
 import { useState, useEffect } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { Menu, X, ShoppingBag, Heart, User } from "lucide-react";
+import { Menu, X, Heart, User } from "lucide-react";
 import { useAtelier } from "../context/AtelierContext.jsx";
 
 const DRAWER_LINKS = [
   { label: "Home", to: "/" },
   { label: "Properties", to: "/properties" },
   { label: "Construction Services", to: "/services" },
-  { label: "Building Materials", to: "/materials" },
   { label: "Projects", to: "/projects" },
   { label: "Articles", to: "/articles" },
   { label: "About Us", to: "/about" },
@@ -16,9 +15,7 @@ const DRAWER_LINKS = [
 
 export default function Navbar() {
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const { cart, wishlist, user } = useAtelier();
-
-  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const { wishlist, user } = useAtelier();
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -61,12 +58,12 @@ export default function Navbar() {
                 Services
               </NavLink>
               <NavLink
-                to="/materials"
+                to="/projects"
                 className={({ isActive }) =>
                   `hover:text-[#B85E40] transition ${isActive ? "text-[#B85E40] font-semibold" : ""}`
                 }
               >
-                Materials
+                Projects
               </NavLink>
             </nav>
           </div>
@@ -89,19 +86,10 @@ export default function Navbar() {
             <Link
               to="/dashboard"
               aria-label="Wishlist and Dashboard"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs text-[#33394C] hover:bg-[#D6C7B0]/30 transition"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-[#D6C7B0] text-xs text-[#33394C] hover:bg-[#D6C7B0]/30 transition"
             >
               <Heart className="w-4 h-4" />
               <span>{wishlist.length}</span>
-            </Link>
-
-            <Link
-              to="/cart"
-              aria-label="Material shopping cart"
-              className="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-[#D6C7B0] text-xs font-medium text-[#33394C] hover:bg-[#D6C7B0]/30 transition"
-            >
-              <ShoppingBag className="w-4 h-4" />
-              <span>{cartCount}</span>
             </Link>
 
             <Link

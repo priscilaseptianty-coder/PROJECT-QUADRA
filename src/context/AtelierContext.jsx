@@ -1,7 +1,6 @@
 import { createContext, useContext, useState, useEffect, useCallback } from "react";
 import { PROPERTIES } from "../data/properties.js";
 import { PROFESSIONALS } from "../data/services.js";
-import { MATERIALS } from "../data/materials.js";
 import { INITIAL_PROJECTS } from "../data/editorial.js";
 
 const STORAGE_KEY = "atelier_property_state_v1";
@@ -13,18 +12,7 @@ function loadState() {
       const parsed = JSON.parse(raw);
       return {
         properties: parsed.properties || PROPERTIES,
-        materials: parsed.materials || MATERIALS,
         wishlist: parsed.wishlist || [1, 2],
-        cart: parsed.cart || [],
-        orders: parsed.orders || [
-          {
-            id: "ATL-2026-881",
-            date: "2026-11-28",
-            items: [{ name: "Italian Cream Travertine Slab", quantity: 12, price: 685000 }],
-            total: 8220000,
-            status: "Delivered",
-          },
-        ],
         projects: parsed.projects || INITIAL_PROJECTS,
         visitRequests: parsed.visitRequests || [],
         quoteRequests: parsed.quoteRequests || [],
@@ -43,18 +31,7 @@ function loadState() {
 
   return {
     properties: PROPERTIES,
-    materials: MATERIALS,
     wishlist: [1, 2],
-    cart: [],
-    orders: [
-      {
-        id: "ATL-2026-881",
-        date: "2026-11-28",
-        items: [{ name: "Italian Cream Travertine Slab", quantity: 12, price: 685000 }],
-        total: 8220000,
-        status: "Delivered",
-      },
-    ],
     projects: INITIAL_PROJECTS,
     visitRequests: [],
     quoteRequests: [],
@@ -316,10 +293,7 @@ export function AtelierProvider({ children }) {
       value={{
         properties: state.properties,
         professionals: PROFESSIONALS,
-        materials: state.materials,
         wishlist: state.wishlist,
-        cart: state.cart,
-        orders: state.orders,
         projects: state.projects,
         visitRequests: state.visitRequests,
         quoteRequests: state.quoteRequests,
@@ -328,17 +302,12 @@ export function AtelierProvider({ children }) {
         toast,
         showToast,
         toggleWishlist,
-        addToCart,
-        updateCartQty,
-        removeFromCart,
-        placeOrder,
         scheduleVisit,
         requestQuote,
         sendContactMessage,
         createProject,
         updateProject,
         addPropertyListing,
-        addMaterialListing,
         loginUser,
         logoutUser,
         switchRole,

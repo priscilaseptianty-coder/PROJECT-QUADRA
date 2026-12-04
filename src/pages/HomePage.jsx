@@ -6,8 +6,6 @@ import {
   Maximize2,
   ShieldCheck,
   Compass,
-  Hammer,
-  Package,
   CheckCircle2,
   Sparkles,
 } from "lucide-react";
@@ -16,10 +14,9 @@ import { formatIDR } from "../data/properties.js";
 import { TESTIMONIALS, ARTICLES } from "../data/editorial.js";
 
 export default function HomePage() {
-  const { properties, professionals, materials, addToCart } = useAtelier();
+  const { properties, professionals } = useAtelier();
   const featuredProperties = properties.slice(0, 3);
   const featuredServices = professionals.slice(0, 6);
-  const featuredMaterials = materials.slice(0, 4);
 
   return (
     <main>
@@ -41,8 +38,8 @@ export default function HomePage() {
               Building Better Spaces, Together.
             </h1>
             <p className="text-lg sm:text-xl text-[#F3F0E7]/85 max-w-2xl leading-relaxed mb-10">
-              Your trusted destination for properties, construction services,
-              and building materials.
+              Your trusted destination for luxury tropical properties,
+              construction services, and project management.
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <Link
@@ -74,7 +71,7 @@ export default function HomePage() {
           </h2>
           <p className="text-base sm:text-lg text-[#F3F0E7]/90 leading-relaxed max-w-2xl mx-auto">
             From finding the perfect property to bringing your dream project to
-            life, we connect you with the right people, places, and materials.
+            life, we connect you with the right people, places, and spaces.
           </p>
         </div>
       </section>
@@ -112,10 +109,10 @@ export default function HomePage() {
                 img: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80",
               },
               {
-                title: "Explore Building Materials",
-                subtitle: "Travertine, teak, terracotta & structural supplies.",
-                to: "/materials",
-                img: "https://images.unsplash.com/photo-1615873968403-89e068629265?auto=format&fit=crop&w=900&q=80",
+                title: "Manage Your Build",
+                subtitle: "RAB budgets, timelines & site progress tracking.",
+                to: "/projects",
+                img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",
               },
             ].map((pillar) => (
               <Link
@@ -290,140 +287,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* F. BUILDING MATERIALS */}
-      <section className="bg-[#FAF8F3] py-24 sm:py-32 px-6 sm:px-8 border-y border-[#D6C7B0]/50">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-            <div>
-              <span className="text-xs uppercase tracking-[0.24em] text-[#B85E40] font-semibold">
-                Material Atelier
-              </span>
-              <h2 className="font-serif text-4xl sm:text-5xl text-[#2B2623] mt-2">
-                Building Materials
-              </h2>
-            </div>
-            <Link
-              to="/materials"
-              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-semibold text-[#33394C] hover:text-[#B85E40] transition"
-            >
-              Explore Material Catalog <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {featuredMaterials.map((mat) => (
-              <article
-                key={mat.id}
-                className="bg-[#F3F0E7] border border-[#D6C7B0]/80 rounded-2xl overflow-hidden flex flex-col group"
-              >
-                <Link
-                  to={`/materials/${mat.id}`}
-                  className="aspect-square overflow-hidden block"
-                >
-                  <img
-                    src={mat.image}
-                    alt={mat.name}
-                    className="w-full h-full object-cover transition duration-700 group-hover:scale-105"
-                  />
-                </Link>
-                <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-                  <div>
-                    <span className="text-[11px] uppercase tracking-[0.16em] text-[#77736F]">
-                      {mat.category}
-                    </span>
-                    <h3 className="font-serif text-xl text-[#2B2623] mt-1">
-                      {mat.name}
-                    </h3>
-                    <p className="text-xs text-[#77736F] mt-1">
-                      {mat.storeName} · {mat.storeLocation}
-                    </p>
-                  </div>
-                  <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#D6C7B0]/70">
-                    <span className="text-sm font-semibold text-[#2B2623]">
-                      IDR {new Intl.NumberFormat("id-ID").format(mat.price)}
-                    </span>
-                    <div className="flex items-center gap-2">
-                      <Link
-                        to={`/materials/${mat.id}`}
-                        className="text-xs font-semibold text-[#33394C] hover:text-[#B85E40]"
-                      >
-                        View Product
-                      </Link>
-                      <button
-                        type="button"
-                        onClick={() => addToCart(mat, 1)}
-                        className="px-3 py-1.5 rounded-full bg-[#33394C] text-[#F3F0E7] text-[11px] font-semibold hover:bg-[#B85E40] transition cursor-pointer"
-                      >
-                        + Cart
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* G. HOW IT WORKS (Discover, Connect, Build) */}
-      <section className="paper-texture py-24 sm:py-28 px-6 sm:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-xs uppercase tracking-[0.24em] text-[#B85E40] font-semibold">
-              Seamless Process
-            </span>
-            <h2 className="font-serif text-4xl sm:text-5xl text-[#2B2623] mt-2">
-              How It Works
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-            {[
-              {
-                step: "01",
-                icon: Compass,
-                title: "Discover",
-                desc: "Browse architectural villas, verified builders, and natural stone or timber suppliers in one curated space.",
-              },
-              {
-                step: "02",
-                icon: Hammer,
-                title: "Connect",
-                desc: "Schedule private property viewings, request transparent quotes, and compare material store pricing.",
-              },
-              {
-                step: "03",
-                icon: Package,
-                title: "Build",
-                desc: "Manage RAB budgets, construction timelines, material checklists, and progress photos from start to handover.",
-              },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.step}
-                  className="bg-[#FAF8F3] border border-[#D6C7B0]/80 rounded-2xl p-8 text-left space-y-4"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-serif text-3xl text-[#B85E40]">
-                      {item.step}
-                    </span>
-                    <Icon className="w-6 h-6 text-[#33394C]" />
-                  </div>
-                  <h3 className="font-serif text-3xl text-[#2B2623]">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-[#77736F] leading-relaxed">
-                    {item.desc}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* H. WHY CHOOSE US */}
+      {/* WHY CHOOSE US */}
       <section className="terracotta-texture text-[#F3F0E7] py-24 px-6 sm:px-8">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
@@ -434,9 +298,9 @@ export default function HomePage() {
               Why Choose Atelier Property
             </h2>
             <p className="text-base text-[#F3F0E7]/85 leading-relaxed max-w-xl">
-              Every listing, artisan, and material supplier passes a studio-grade
-              curation process so your architectural vision unfolds with clarity
-              and peace of mind.
+              Every listing and artisan passes a studio-grade curation process
+              so your architectural vision unfolds with clarity and peace of
+              mind.
             </p>
           </div>
 
@@ -455,7 +319,7 @@ export default function HomePage() {
               {
                 icon: Sparkles,
                 title: "Transparent Pricing",
-                desc: "Compare material store rates and structure your RAB budget with zero surprises.",
+                desc: "Structure your RAB budget and project milestones clearly with zero surprises.",
               },
               {
                 icon: Compass,
