@@ -172,7 +172,7 @@ export function AtelierProvider({ children }) {
     setState((prev) => ({
       ...prev,
       contactMessages: [
-        { id: Date.now(), createdAt: new Date().toISOString().slice(0, 10), ...payload },
+        { id: Date.now(), createdAt: new Date().toISOString().slice(0, 10), status: "New", ...payload },
         ...prev.contactMessages,
       ],
     }));
@@ -208,6 +208,11 @@ export function AtelierProvider({ children }) {
         {
           ...item,
           id: Date.now(),
+          price: Number(item.price) || 0,
+          buildingArea: Number(item.buildingArea) || 0,
+          landArea: Number(item.landArea) || 0,
+          bedrooms: Number(item.bedrooms) || 0,
+          bathrooms: Number(item.bathrooms) || 0,
           featured: true,
           yearBuilt: Number(item.yearBuilt) || 2026,
           features: item.features?.length
@@ -229,6 +234,29 @@ export function AtelierProvider({ children }) {
       ],
     }));
     showToast("Property listing published!");
+  }
+
+  function updatePropertyListing(propertyId, updates) {
+    setState((prev) => ({
+      ...prev,
+      properties: prev.properties.map((p) =>
+        p.id === propertyId
+          ? {
+              ...p,
+              ...updates,
+              price: Number(updates.price ?? p.price),
+              buildingArea: Number(updates.buildingArea ?? p.buildingArea),
+              landArea: Number(updates.landArea ?? p.landArea),
+              bedrooms: Number(updates.bedrooms ?? p.bedrooms),
+              bathrooms: Number(updates.bathrooms ?? p.bathrooms),
+              images: updates.image
+                ? [updates.image, ...(p.images || []).slice(1)]
+                : p.images,
+            }
+          : p
+      ),
+    }));
+    showToast("Property updated!");
   }
 
   function deletePropertyListing(propertyId) {
@@ -283,6 +311,29 @@ export function AtelierProvider({ children }) {
       ],
     }));
     showToast("Artisan / worker added!");
+  }
+
+  function updateProfessionalListing(proId, updates) {
+    setState((prev) => ({
+      ...prev,
+      professionals: prev.professionals.map((p) =>
+        p.id === proId
+          ? {
+              ...p,
+              ...updates,
+              bio:
+                typeof updates.bio === "string"
+                  ? { en: updates.bio, id: updates.bio }
+                  : updates.bio || p.bio,
+              availability:
+                typeof updates.availability === "string"
+                  ? { en: updates.availability, id: updates.availability }
+                  : updates.availability || p.availability,
+            }
+          : p
+      ),
+    }));
+    showToast("Artisan profile updated!");
   }
 
   function deleteProfessionalListing(proId) {
@@ -342,12 +393,85 @@ export function AtelierProvider({ children }) {
     showToast("Vendor added to directory!");
   }
 
+  function updateVendorListing(vendorId, updates) {
+    setState((prev) => ({
+      ...prev,
+      vendors: prev.vendors.map((v) =>
+        v.id === vendorId
+          ? {
+              ...v,
+              ...updates,
+              established: Number(updates.established ?? v.established),
+              tagline:
+                typeof updates.tagline === "string"
+                  ? { en: updates.tagline, id: updates.tagline }
+                  : updates.tagline || v.tagline,
+              description:
+                typeof updates.description === "string"
+                  ? { en: updates.description, id: updates.description }
+                  : updates.description || v.description,
+              leadTime:
+                typeof updates.leadTime === "string"
+                  ? { en: updates.leadTime, id: updates.leadTime }
+                  : updates.leadTime || v.leadTime,
+              minOrder:
+                typeof updates.minOrder === "string"
+                  ? { en: updates.minOrder, id: updates.minOrder }
+                  : updates.minOrder || v.minOrder,
+              warranty:
+                typeof updates.warranty === "string"
+                  ? { en: updates.warranty, id: updates.warranty }
+                  : updates.warranty || v.warranty,
+            }
+          : v
+      ),
+    }));
+    showToast("Vendor updated!");
+  }
+
   function deleteVendorListing(vendorId) {
     setState((prev) => ({
       ...prev,
       vendors: prev.vendors.filter((v) => v.id !== vendorId),
     }));
     showToast("Vendor removed");
+  }
+
+  // Inquiry & Testimonial Management (Admin)
+  function updateInquiryStatus(channelKey, inquiryId, status) {
+    setState((prev) => {
+      const list = prev[channelKey];
+      if (!Array.isArray(list)) return prev;
+      return {
+        ...prev,
+        [channelKey]: list.map((item) =>
+          item.id === inquiryId ? { ...item, status } : item
+        ),
+      };
+    });
+    showToast("Inquiry status updated");
+  }
+
+  function deleteInquiry(channelKey, inquiryId) {
+    setState((prev) => {
+      const list = prev[channelKey];
+      if (!Array.isArray(list)) return prev;
+      return {
+        ...prev,
+        [channelKey]: list.filter((item) => item.id !== inquiryId),
+      };
+    });
+    showToast("Inquiry removed");
+  }
+
+  function deleteTestimonial(testimonialId) {
+    setState((prev) => ({
+      ...prev,
+      testimonials: (prev.testimonials || TESTIMONIALS).filter(
+        (tItem) => tItem.id !== testimonialId
+      ),
+    }));
+    showToast("Testimonial removed");
   }
 
   // Projects Management (kept for backward compatibility)
@@ -473,12 +597,18 @@ export function AtelierProvider({ children }) {
         createProject,
         updateProject,
         addPropertyListing,
+        updatePropertyListing,
         deletePropertyListing,
         togglePropertyStatus,
         addProfessionalListing,
+        updateProfessionalListing,
         deleteProfessionalListing,
         addVendorListing,
+        updateVendorListing,
         deleteVendorListing,
+        updateInquiryStatus,
+        deleteInquiry,
+        deleteTestimonial,
         loginAdmin,
         logoutAdmin,
         loginUser,
