@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, MapPin, Phone, Mail, X } from "lucide-react";
 import { useAtelier } from "../context/AtelierContext.jsx";
@@ -12,14 +12,10 @@ export default function PropertyDetailPage() {
   const { t } = useLanguage();
   const property = properties.find((p) => String(p.id) === String(id));
 
-  const [activeImg, setActiveImg] = useState(0);
+  const [imgState, setImgState] = useState({ propId: id, idx: 0 });
+  const activeImg = imgState.propId === id ? imgState.idx : 0;
   const [visitOpen, setVisitOpen] = useState(false);
   const [visitForm, setVisitForm] = useState({ name: "", email: "", date: "" });
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    setActiveImg(0);
-  }, [id]);
 
   if (!property) {
     return (
@@ -72,7 +68,7 @@ export default function PropertyDetailPage() {
               <button
                 key={idx}
                 type="button"
-                onClick={() => setActiveImg(idx)}
+                onClick={() => setImgState({ propId: id, idx })}
                 className={`rounded-xl overflow-hidden aspect-[4/3] shrink-0 w-32 lg:w-full border-2 transition cursor-pointer ${
                   activeImg === idx
                     ? "border-[#B85E40]"

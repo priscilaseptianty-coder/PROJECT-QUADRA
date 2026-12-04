@@ -33,7 +33,22 @@ export default function AdminPage() {
 
   const [loginForm, setLoginForm] = useState({ email: "", password: "" });
   const [loginError, setLoginError] = useState(false);
-  const [activeTab, setActiveTab] = useState("overview");
+  const [activeTab, setActiveTabState] = useState(() => {
+    try {
+      return sessionStorage.getItem("atelier_admin_tab_v1") || "overview";
+    } catch {
+      return "overview";
+    }
+  });
+
+  function setActiveTab(tab) {
+    setActiveTabState(tab);
+    try {
+      sessionStorage.setItem("atelier_admin_tab_v1", tab);
+    } catch {
+      // ignore
+    }
+  }
 
   const [newProp, setNewProp] = useState({
     title: "",
@@ -157,7 +172,7 @@ export default function AdminPage() {
               <input
                 type="email"
                 required
-                placeholder="admin@atelierproperty.id"
+                placeholder="name@example.com"
                 value={loginForm.email}
                 onChange={(e) => setLoginForm((p) => ({ ...p, email: e.target.value }))}
                 className="w-full px-4 py-3 rounded-xl bg-[#F3F0E7] border border-[#D6C7B0] text-sm"
@@ -194,29 +209,13 @@ export default function AdminPage() {
             </button>
           </form>
 
-          <div className="pt-4 border-t border-[#D6C7B0] text-center space-y-3">
-            <p className="text-[11px] text-[#77736F]">{t("admin.demoHint")}</p>
-            <div className="flex items-center justify-center gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  setLoginForm({
-                    email: "admin@atelierproperty.id",
-                    password: "atelier2026",
-                  });
-                  setLoginError(false);
-                }}
-                className="px-4 py-2 rounded-full border border-[#D6C7B0] text-xs font-semibold text-[#33394C] hover:border-[#B85E40] cursor-pointer"
-              >
-                {t("admin.useDemo")}
-              </button>
-              <Link
-                to="/"
-                className="px-4 py-2 rounded-full text-xs text-[#77736F] hover:text-[#2B2623]"
-              >
-                {t("admin.backToSite")}
-              </Link>
-            </div>
+          <div className="pt-4 border-t border-[#D6C7B0] text-center">
+            <Link
+              to="/"
+              className="inline-block px-4 py-2 rounded-full text-xs text-[#77736F] hover:text-[#2B2623]"
+            >
+              {t("admin.backToSite")}
+            </Link>
           </div>
         </div>
       </main>

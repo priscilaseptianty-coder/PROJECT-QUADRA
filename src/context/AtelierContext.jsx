@@ -386,8 +386,8 @@ export function AtelierProvider({ children }) {
   // Auth & Admin
   function loginAdmin(email, password) {
     const valid =
-      email.trim().toLowerCase() === "admin@atelierproperty.id" &&
-      password === "atelier2026";
+      email.trim().toLowerCase() === "projectquadra@gmail.com" &&
+      password === "quadragokil";
     if (valid) {
       setAdminAuthenticated(true);
       try {

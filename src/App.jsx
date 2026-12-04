@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { Routes, Route, useLocation, useNavigationType } from "react-router-dom";
 import { AtelierProvider, useAtelier } from "./context/AtelierContext.jsx";
 import { LanguageProvider } from "./context/LanguageContext.jsx";
 import Navbar from "./components/Navbar.jsx";
@@ -23,14 +23,45 @@ import AuthPage from "./pages/AuthPage.jsx";
 import TestimonialsPage from "./pages/TestimonialsPage.jsx";
 
 /**
- * Resets viewport scroll to X=0, Y=0 immediately on every route navigation.
+ * Preserves scroll position on page refresh and browser back/forward,
+ * while scrolling to top on in-app link navigation.
  */
-function ScrollToTop() {
-  const { pathname, search, key } = useLocation();
+function ScrollManager() {
+  const { pathname, search } = useLocation();
+  const navigationType = useNavigationType();
+  const isFirstMount = useRef(true);
+  const routeKey = `atelier_scroll:${pathname}${search}`;
 
   useEffect(() => {
+    function handleScroll() {
+      try {
+        sessionStorage.setItem(routeKey, String(window.scrollY));
+      } catch {
+        // ignore storage errors
+      }
+    }
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [routeKey]);
+
+  useEffect(() => {
+    if (isFirstMount.current || navigationType === "POP") {
+      isFirstMount.current = false;
+      try {
+        const saved = Number(sessionStorage.getItem(routeKey));
+        if (!Number.isNaN(saved) && saved > 0) {
+          requestAnimationFrame(() => {
+            window.scrollTo({ top: saved, left: 0, behavior: "instant" });
+          });
+        }
+      } catch {
+        // ignore storage errors
+      }
+      return;
+    }
+
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-  }, [pathname, search, key]);
+  }, [pathname, search, navigationType, routeKey]);
 
   return null;
 }
@@ -40,7 +71,7 @@ function AppShell() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F3F0E7] text-[#2B2623]">
-      <ScrollToTop />
+      <ScrollManager />
       <Navbar />
       <div className="flex-1">
         <Routes>
