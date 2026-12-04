@@ -1,22 +1,93 @@
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
-  MapPin,
-  BedDouble,
-  Maximize2,
   ShieldCheck,
   Compass,
   CheckCircle2,
   Sparkles,
 } from "lucide-react";
 import { useAtelier } from "../context/AtelierContext.jsx";
-import { formatIDR } from "../data/properties.js";
-import { TESTIMONIALS, ARTICLES } from "../data/editorial.js";
+import { useLanguage } from "../context/LanguageContext.jsx";
+import ContactButtons from "../components/ContactButtons.jsx";
+import { ARTICLES } from "../data/editorial.js";
+
+function getVisibleTestimonialCount() {
+  if (typeof window === "undefined") return 3;
+  if (window.innerWidth < 768) return 1;
+  if (window.innerWidth < 1024) return 2;
+  return 3;
+}
 
 export default function HomePage() {
-  const { properties, professionals } = useAtelier();
-  const featuredProperties = properties.slice(0, 3);
-  const featuredServices = professionals.slice(0, 6);
+  const { testimonials } = useAtelier();
+  const { t } = useLanguage();
+  const [visibleCount, setVisibleCount] = useState(getVisibleTestimonialCount);
+  const [storyIndex, setStoryIndex] = useState(0);
+  const [isStoryPaused, setIsStoryPaused] = useState(false);
+
+  const maxStoryIndex = Math.max(0, testimonials.length - visibleCount);
+  const clampedStoryIndex = Math.min(storyIndex, maxStoryIndex);
+
+  useEffect(() => {
+    function handleResize() {
+      setVisibleCount(getVisibleTestimonialCount());
+    }
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  useEffect(() => {
+    if (isStoryPaused || maxStoryIndex === 0) return;
+    const timer = setInterval(() => {
+      setStoryIndex((prev) => (prev >= maxStoryIndex ? 0 : prev + 1));
+    }, 4000);
+    return () => clearInterval(timer);
+  }, [isStoryPaused, maxStoryIndex]);
+
+  const pillars = [
+    {
+      title: t("home.pillar1Title"),
+      subtitle: t("home.pillar1Sub"),
+      to: "/properties",
+      img: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=80",
+    },
+    {
+      title: t("home.pillar2Title"),
+      subtitle: t("home.pillar2Sub"),
+      to: "/services",
+      img: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80",
+    },
+    {
+      title: t("home.pillar3Title"),
+      subtitle: t("home.pillar3Sub"),
+      to: "/vendors",
+      img: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80",
+    },
+  ];
+
+  const commitments = [
+    {
+      icon: ShieldCheck,
+      title: t("home.why1Title"),
+      desc: t("home.why1Desc"),
+    },
+    {
+      icon: CheckCircle2,
+      title: t("home.why2Title"),
+      desc: t("home.why2Desc"),
+    },
+    {
+      icon: Sparkles,
+      title: t("home.why3Title"),
+      desc: t("home.why3Desc"),
+    },
+    {
+      icon: Compass,
+      title: t("home.why4Title"),
+      desc: t("home.why4Desc"),
+    },
+  ];
 
   return (
     <main>
@@ -32,46 +103,44 @@ export default function HomePage() {
         <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 py-24 w-full">
           <div className="max-w-3xl animate-fade-up">
             <span className="inline-block px-4 py-1.5 rounded-full border border-[#F3F0E7]/35 bg-[#F3F0E7]/10 backdrop-blur-xs text-[#F3F0E7] text-xs uppercase tracking-[0.24em] mb-8">
-              Integrated Property Ecosystem
+              {t("home.heroBadge")}
             </span>
             <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-medium text-[#F3F0E7] leading-[1.06] mb-6">
-              Building Better Spaces, Together.
+              {t("home.heroTitle")}
             </h1>
             <p className="text-lg sm:text-xl text-[#F3F0E7]/85 max-w-2xl leading-relaxed mb-10">
-              Your trusted destination for luxury tropical properties,
-              construction services, and project management.
+              {t("home.heroSubtitle")}
             </p>
             <div className="flex flex-wrap items-center gap-4">
               <Link
                 to="/properties"
                 className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-[#33394C] text-[#F3F0E7] text-xs uppercase tracking-[0.16em] font-semibold hover:bg-[#B85E40] transition"
               >
-                Explore Properties
+                {t("home.heroPrimaryCta")}
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/services"
                 className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full border border-[#F3F0E7]/60 bg-[#F3F0E7]/10 backdrop-blur-xs text-[#F3F0E7] text-xs uppercase tracking-[0.16em] font-semibold hover:bg-[#F3F0E7] hover:text-[#2B2623] transition"
               >
-                Discover Our Services
+                {t("home.heroSecondaryCta")}
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* B. INTRODUCTION SECTION (Terracotta Textured Band inspired by Rama Phala) */}
+      {/* B. INTRODUCTION SECTION */}
       <section className="terracotta-texture text-[#F3F0E7] py-24 sm:py-32 px-6 sm:px-8">
         <div className="max-w-4xl mx-auto text-center space-y-6">
           <span className="text-xs uppercase tracking-[0.28em] text-[#F3F0E7]/80">
-            The Atelier Philosophy
+            {t("home.philLabel")}
           </span>
           <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal leading-tight">
-            Everything You Need to Build Your Future.
+            {t("home.philTitle")}
           </h2>
           <p className="text-base sm:text-lg text-[#F3F0E7]/90 leading-relaxed max-w-2xl mx-auto">
-            From finding the perfect property to bringing your dream project to
-            life, we connect you with the right people, places, and spaces.
+            {t("home.philBody")}
           </p>
         </div>
       </section>
@@ -82,41 +151,21 @@ export default function HomePage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div>
               <span className="text-xs uppercase tracking-[0.24em] text-[#B85E40] font-semibold">
-                Three Pillars
+                {t("home.pillarsLabel")}
               </span>
               <h2 className="font-serif text-4xl sm:text-5xl text-[#2B2623] mt-2">
-                Explore Our Services
+                {t("home.pillarsTitle")}
               </h2>
             </div>
             <p className="text-sm text-[#77736F] max-w-md">
-              A seamless architectural journey designed for homeowners,
-              developers, and design-led builders.
+              {t("home.pillarsSubtitle")}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {[
-              {
-                title: "Discover Properties",
-                subtitle: "Curated tropical villas, residences & land.",
-                to: "/properties",
-                img: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=900&q=80",
-              },
-              {
-                title: "Find Construction Professionals",
-                subtitle: "Verified architects, contractors & master artisans.",
-                to: "/services",
-                img: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80",
-              },
-              {
-                title: "Manage Your Build",
-                subtitle: "RAB budgets, timelines & site progress tracking.",
-                to: "/projects",
-                img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80",
-              },
-            ].map((pillar) => (
+            {pillars.map((pillar) => (
               <Link
-                key={pillar.title}
+                key={pillar.to}
                 to={pillar.to}
                 className="group relative rounded-2xl overflow-hidden aspect-[4/5] block shadow-sm"
               >
@@ -134,7 +183,7 @@ export default function HomePage() {
                     {pillar.subtitle}
                   </p>
                   <span className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-semibold text-[#D6C7B0] group-hover:text-[#F3F0E7] transition">
-                    Enter <ArrowRight className="w-3.5 h-3.5" />
+                    {t("common.exploreMore")} <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
               </Link>
@@ -143,146 +192,34 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* D. FEATURED PROPERTIES */}
+      {/* D. CONSTRUCTION SERVICES */}
       <section className="bg-[#FAF8F3] py-24 sm:py-32 px-6 sm:px-8 border-y border-[#D6C7B0]/50">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div>
               <span className="text-xs uppercase tracking-[0.24em] text-[#B85E40] font-semibold">
-                Curated Residences
+                {t("home.servicesLabel")}
               </span>
               <h2 className="font-serif text-4xl sm:text-5xl text-[#2B2623] mt-2">
-                Featured Properties
-              </h2>
-            </div>
-            <Link
-              to="/properties"
-              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-semibold text-[#33394C] hover:text-[#B85E40] transition"
-            >
-              View All Properties <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {featuredProperties.map((prop) => (
-              <article
-                key={prop.id}
-                className="bg-[#F3F0E7] rounded-2xl overflow-hidden border border-[#D6C7B0]/70 flex flex-col group"
-              >
-                <Link
-                  to={`/properties/${prop.id}`}
-                  className="aspect-[4/3] overflow-hidden block"
-                >
-                  <img
-                    src={prop.images[0]}
-                    alt={prop.title}
-                    className="w-full h-full object-cover transition duration-700 group-hover:scale-105"
-                  />
-                </Link>
-                <div className="p-7 flex-1 flex flex-col justify-between gap-5">
-                  <div>
-                    <div className="flex items-center justify-between gap-2 text-xs uppercase tracking-[0.16em] text-[#77736F] mb-2">
-                      <span>{prop.type}</span>
-                      <span className="text-[#B85E40] font-semibold">
-                        {prop.status}
-                      </span>
-                    </div>
-                    <h3 className="font-serif text-2xl text-[#2B2623] mb-1">
-                      {prop.title}
-                    </h3>
-                    <p className="flex items-center gap-1.5 text-sm text-[#77736F]">
-                      <MapPin className="w-3.5 h-3.5 text-[#B85E40]" />
-                      {prop.location}
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-3 gap-3 py-4 border-y border-[#D6C7B0]/70 text-xs text-[#77736F]">
-                    <div className="flex items-center gap-1.5">
-                      <Maximize2 className="w-3.5 h-3.5 text-[#33394C]" />
-                      <span>{prop.buildingArea} m²</span>
-                    </div>
-                    <div>
-                      <span>Land {prop.landArea} m²</span>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <BedDouble className="w-3.5 h-3.5 text-[#33394C]" />
-                      <span>{prop.bedrooms} Beds</span>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="font-serif text-xl font-semibold text-[#2B2623]">
-                      {formatIDR(prop.price, prop.status === "For Rent")}
-                    </span>
-                    <Link
-                      to={`/properties/${prop.id}`}
-                      className="px-5 py-2.5 rounded-full bg-[#33394C] text-[#F3F0E7] text-xs uppercase tracking-[0.14em] font-semibold hover:bg-[#B85E40] transition"
-                    >
-                      View Details
-                    </Link>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* E. CONSTRUCTION SERVICES */}
-      <section className="paper-texture py-24 sm:py-32 px-6 sm:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-            <div>
-              <span className="text-xs uppercase tracking-[0.24em] text-[#B85E40] font-semibold">
-                Artisans &amp; Specialists
-              </span>
-              <h2 className="font-serif text-4xl sm:text-5xl text-[#2B2623] mt-2">
-                Construction Services
+                {t("home.servicesTitle")}
               </h2>
             </div>
             <Link
               to="/services"
               className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-semibold text-[#33394C] hover:text-[#B85E40] transition"
             >
-              Browse All Professionals <ArrowRight className="w-4 h-4" />
+              {t("home.servicesCta")} <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featuredServices.map((pro) => (
-              <div
-                key={pro.id}
-                className="bg-[#FAF8F3] border border-[#D6C7B0]/80 rounded-2xl p-6 flex items-start gap-4 hover:border-[#B85E40] transition"
-              >
-                <img
-                  src={pro.avatar}
-                  alt={pro.name}
-                  className="w-16 h-16 rounded-full object-cover border border-[#D6C7B0] shrink-0"
-                />
-                <div className="flex-1 min-w-0">
-                  <span className="text-[11px] uppercase tracking-[0.16em] text-[#B85E40] font-semibold">
-                    {pro.category}
-                  </span>
-                  <h3 className="font-serif text-xl text-[#2B2623] truncate">
-                    {pro.name}
-                  </h3>
-                  <p className="text-xs text-[#77736F] mt-0.5">
-                    {pro.location} · {pro.experience}
-                  </p>
-                  <div className="flex items-center justify-between mt-4 pt-3 border-t border-[#D6C7B0]/60">
-                    <span className="text-xs font-semibold text-[#33394C]">
-                      {pro.estimatedRate}
-                    </span>
-                    <Link
-                      to="/services"
-                      className="text-xs font-semibold text-[#B85E40] hover:underline"
-                    >
-                      Request Quote →
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            ))}
+          <div className="bg-[#F3F0E7] border border-[#D6C7B0] rounded-2xl p-8 sm:p-12 max-w-4xl space-y-6">
+            <p className="font-dm-sans font-normal text-xl sm:text-2xl text-[#2B2623] leading-relaxed">
+              {t("home.servicesQuote")}
+            </p>
+            <p className="text-base text-[#77736F] leading-relaxed">
+              {t("home.servicesPrompt")}
+            </p>
+            <ContactButtons className="pt-4" />
           </div>
         </div>
       </section>
@@ -292,41 +229,18 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
             <span className="text-xs uppercase tracking-[0.24em] text-[#F3F0E7]/80">
-              Our Commitment
+              {t("home.whyLabel")}
             </span>
             <h2 className="font-serif text-4xl sm:text-5xl mt-2 mb-6">
-              Why Choose Atelier Property
+              {t("home.whyTitle")}
             </h2>
             <p className="text-base text-[#F3F0E7]/85 leading-relaxed max-w-xl">
-              Every listing and artisan passes a studio-grade curation process
-              so your architectural vision unfolds with clarity and peace of
-              mind.
+              {t("home.whyBody")}
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {[
-              {
-                icon: ShieldCheck,
-                title: "Trusted Professionals",
-                desc: "Vetted architects, contractors, and master tradespeople with verified portfolios.",
-              },
-              {
-                icon: CheckCircle2,
-                title: "Verified Listings",
-                desc: "Every residence and land parcel is checked for legal clarity and architectural merit.",
-              },
-              {
-                icon: Sparkles,
-                title: "Transparent Pricing",
-                desc: "Structure your RAB budget and project milestones clearly with zero surprises.",
-              },
-              {
-                icon: Compass,
-                title: "Convenient Services",
-                desc: "From discovery to site progress tracking, manage your entire build in one place.",
-              },
-            ].map((feat) => {
+            {commitments.map((feat) => {
               const Icon = feat.icon;
               return (
                 <div
@@ -345,56 +259,96 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* I. TESTIMONIALS */}
+      {/* TESTIMONIALS */}
       <section className="paper-texture py-24 sm:py-28 px-6 sm:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <span className="text-xs uppercase tracking-[0.24em] text-[#B85E40] font-semibold">
-              Client Stories
+              {t("home.storiesLabel")}
             </span>
             <h2 className="font-serif text-4xl sm:text-5xl text-[#2B2623] mt-2">
-              Words of Trust
+              {t("home.storiesTitle")}
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {TESTIMONIALS.map((item) => (
-              <blockquote
-                key={item.id}
-                className="bg-[#FAF8F3] border border-[#D6C7B0]/80 rounded-2xl p-8 flex flex-col justify-between gap-6"
-              >
-                <p className="font-serif italic text-xl text-[#2B2623] leading-relaxed">
-                  “{item.quote}”
-                </p>
-                <footer className="pt-4 border-t border-[#D6C7B0]/60">
-                  <strong className="block text-sm text-[#2B2623]">
-                    {item.name}
-                  </strong>
-                  <span className="text-xs text-[#77736F]">{item.role}</span>
-                </footer>
-              </blockquote>
-            ))}
+          <div
+            onMouseEnter={() => setIsStoryPaused(true)}
+            onMouseLeave={() => setIsStoryPaused(false)}
+            className="overflow-hidden -mx-3"
+          >
+            <div
+              className="flex transition-transform duration-700 ease-out"
+              style={{
+                transform: `translateX(-${(clampedStoryIndex * 100) / visibleCount}%)`,
+              }}
+            >
+              {testimonials.map((item) => (
+                <div
+                  key={item.id}
+                  style={{ flex: `0 0 ${100 / visibleCount}%` }}
+                  className="px-3"
+                >
+                  <blockquote className="h-full bg-[#FAF8F3] border border-[#D6C7B0]/80 rounded-2xl p-8 flex flex-col justify-between gap-6">
+                    <p className="font-serif italic text-xl text-[#2B2623] leading-relaxed">
+                      “{item.quote}”
+                    </p>
+                    <footer className="pt-4 border-t border-[#D6C7B0]/60">
+                      <strong className="block text-sm text-[#2B2623]">
+                        {item.name}
+                      </strong>
+                      <span className="text-xs text-[#77736F]">{item.role}</span>
+                    </footer>
+                  </blockquote>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-8 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-2">
+              {Array.from({ length: maxStoryIndex + 1 }).map((_, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  aria-label={`Show testimonial slide ${idx + 1}`}
+                  onClick={() => setStoryIndex(idx)}
+                  className={`h-2 rounded-full transition-all cursor-pointer ${
+                    clampedStoryIndex === idx
+                      ? "w-7 bg-[#B85E40]"
+                      : "w-2 bg-[#D6C7B0] hover:bg-[#B85E40]/60"
+                  }`}
+                />
+              ))}
+            </div>
+
+            <Link
+              to="/testimonials"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#33394C] text-[#F3F0E7] text-xs uppercase tracking-[0.16em] font-semibold hover:bg-[#B85E40] transition"
+            >
+              <span>{t("home.storiesCta")}</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* J. LATEST ARTICLES */}
+      {/* LATEST ARTICLES */}
       <section className="bg-[#FAF8F3] py-24 sm:py-28 px-6 sm:px-8 border-t border-[#D6C7B0]/50">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div>
               <span className="text-xs uppercase tracking-[0.24em] text-[#B85E40] font-semibold">
-                The Journal
+                {t("home.journalLabel")}
               </span>
               <h2 className="font-serif text-4xl sm:text-5xl text-[#2B2623] mt-2">
-                Latest Articles
+                {t("home.journalTitle")}
               </h2>
             </div>
             <Link
               to="/articles"
               className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-semibold text-[#33394C] hover:text-[#B85E40] transition"
             >
-              Read All Articles <ArrowRight className="w-4 h-4" />
+              {t("home.journalCta")} <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
@@ -433,7 +387,7 @@ export default function HomePage() {
                     to={`/articles/${article.id}`}
                     className="text-xs uppercase tracking-[0.16em] font-semibold text-[#33394C] hover:text-[#B85E40] transition"
                   >
-                    Read Essay →
+                    {t("home.readEssay")}
                   </Link>
                 </div>
               </article>

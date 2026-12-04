@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { MapPin, Phone, Mail } from "lucide-react";
 import { useAtelier } from "../context/AtelierContext.jsx";
+import { useLanguage } from "../context/LanguageContext.jsx";
 
 export default function ContactPage() {
   const { sendContactMessage } = useAtelier();
+  const { t } = useLanguage();
   const [form, setForm] = useState({ name: "", email: "", topic: "Property Inquiry", message: "" });
   const [sent, setSent] = useState(false);
 
@@ -19,14 +21,13 @@ export default function ContactPage() {
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
         <div className="lg:col-span-5 space-y-6">
           <span className="text-xs uppercase tracking-[0.24em] text-[#B85E40] font-semibold">
-            Concierge Desk
+            {t("contact.badge")}
           </span>
           <h1 className="font-serif text-4xl sm:text-5xl text-[#2B2623]">
-            Begin a Conversation.
+            {t("contact.title")}
           </h1>
           <p className="text-sm text-[#77736F] leading-relaxed">
-            Whether you are acquiring a tropical villa, planning a custom build,
-            or sourcing materials, our advisors are ready to assist.
+            {t("contact.body")}
           </p>
           <div className="space-y-4 pt-4 text-sm text-[#2B2623]">
             <p className="flex items-center gap-3">
@@ -48,17 +49,17 @@ export default function ContactPage() {
           {sent ? (
             <div className="text-center py-10 space-y-4">
               <h2 className="font-serif text-3xl text-[#2B2623]">
-                Thank You for Reaching Out
+                {t("contact.thankTitle")}
               </h2>
               <p className="text-sm text-[#77736F]">
-                Our concierge team will respond within one business day.
+                {t("contact.thankBody")}
               </p>
               <button
                 type="button"
                 onClick={() => setSent(false)}
                 className="px-6 py-3 rounded-full bg-[#33394C] text-[#F3F0E7] text-xs uppercase tracking-[0.14em] cursor-pointer"
               >
-                Send Another Inquiry
+                {t("contact.sendAnother")}
               </button>
             </div>
           ) : (
@@ -67,7 +68,7 @@ export default function ContactPage() {
                 <input
                   type="text"
                   required
-                  placeholder="Full Name"
+                  placeholder={t("properties.yourName")}
                   value={form.name}
                   onChange={(e) => setForm((p) => ({ ...p, name: e.target.value }))}
                   className="px-4 py-3 rounded-xl bg-[#F3F0E7] border border-[#D6C7B0] text-sm"
@@ -75,7 +76,7 @@ export default function ContactPage() {
                 <input
                   type="email"
                   required
-                  placeholder="Email Address"
+                  placeholder={t("properties.yourEmail")}
                   value={form.email}
                   onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
                   className="px-4 py-3 rounded-xl bg-[#F3F0E7] border border-[#D6C7B0] text-sm"
@@ -86,14 +87,15 @@ export default function ContactPage() {
                 onChange={(e) => setForm((p) => ({ ...p, topic: e.target.value }))}
                 className="w-full px-4 py-3 rounded-xl bg-[#F3F0E7] border border-[#D6C7B0] text-sm"
               >
-                <option>Property Inquiry</option>
-                <option>Construction &amp; Renovation</option>
-                <option>Partnership</option>
+                <option value="Property Inquiry">{t("contact.topic1")}</option>
+                <option value="Construction & Renovation">{t("contact.topic2")}</option>
+                <option value="Vendor & Material Sourcing">{t("contact.topic3")}</option>
+                <option value="Partnership">{t("contact.topic4")}</option>
               </select>
               <textarea
                 rows="4"
                 required
-                placeholder="Tell us about your property or project..."
+                placeholder={t("contact.messagePlaceholder")}
                 value={form.message}
                 onChange={(e) => setForm((p) => ({ ...p, message: e.target.value }))}
                 className="w-full px-4 py-3 rounded-xl bg-[#F3F0E7] border border-[#D6C7B0] text-sm"
@@ -102,7 +104,7 @@ export default function ContactPage() {
                 type="submit"
                 className="w-full py-3.5 rounded-full bg-[#33394C] text-[#F3F0E7] text-xs uppercase tracking-[0.16em] font-semibold hover:bg-[#B85E40] transition cursor-pointer"
               >
-                Send Message
+                {t("contact.sendBtn")}
               </button>
             </form>
           )}

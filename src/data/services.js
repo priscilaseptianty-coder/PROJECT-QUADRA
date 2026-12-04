@@ -12,6 +12,20 @@ export const SERVICE_CATEGORIES = [
   "Renovation Specialist",
 ];
 
+export const SERVICE_CATEGORY_LABELS = {
+  All: { en: "All", id: "Semua" },
+  "General Contractor": { en: "General Contractor", id: "Kontraktor Umum" },
+  "Building Worker": { en: "Building Worker (Tukang Bangunan)", id: "Tukang Bangunan" },
+  Carpenter: { en: "Carpenter (Tukang Kayu)", id: "Tukang Kayu" },
+  Electrician: { en: "Electrician (Tukang Listrik)", id: "Tukang Listrik" },
+  Plumber: { en: "Plumber (Tukang Pipa)", id: "Tukang Pipa & Sanitari" },
+  Painter: { en: "Painter (Tukang Cat)", id: "Tukang Cat & Finishing" },
+  Tiler: { en: "Tiler (Tukang Keramik)", id: "Tukang Keramik & Batu" },
+  Architect: { en: "Architect", id: "Arsitek" },
+  "Interior Designer": { en: "Interior Designer", id: "Desainer Interior" },
+  "Renovation Specialist": { en: "Renovation Specialist", id: "Spesialis Renovasi" },
+};
+
 export const PROFESSIONALS = [
   {
     id: 1,
@@ -21,8 +35,29 @@ export const PROFESSIONALS = [
     experience: "14 years",
     rating: 4.9,
     reviews: 64,
+    completedProjects: 42,
+    availability: { en: "Available Next Month", id: "Tersedia Bulan Depan" },
+    responseTime: { en: "Within 4 hours", id: "Dalam 4 jam" },
+    phone: "+62 812-3600-114",
     estimatedRate: "IDR 6.500.000 / m²",
-    bio: "Full-scope tropical villa and residential construction partner specializing in limestone, exposed concrete, and sustainable timber structures.",
+    bio: {
+      en: "Full-scope tropical villa and residential construction partner specializing in limestone, exposed concrete, and sustainable timber structures.",
+      id: "Mitra konstruksi vila tropis dan hunian menyeluruh dengan spesialisasi batu kapur, beton ekspos, dan struktur kayu berkelanjutan.",
+    },
+    specialties: {
+      en: [
+        "Turnkey Tropical Villa Construction",
+        "Reinforced Concrete & Steel Framing",
+        "RAB Cost Control & Weekly Site Reports",
+        "Waterproofing & Tropical Drainage Systems",
+      ],
+      id: [
+        "Pembangunan Vila Tropis Terima Beres",
+        "Struktur Beton Bertulang & Baja",
+        "Kontrol RAB & Laporan Progres Mingguan",
+        "Sistem Waterproofing & Drainase Tropis",
+      ],
+    },
     portfolio: ["Villa Sayan Ridge", "Seminyak Courtyard Hotel", "Sanur Residence"],
     avatar:
       "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80",
@@ -35,8 +70,29 @@ export const PROFESSIONALS = [
     experience: "12 years",
     rating: 5.0,
     reviews: 48,
+    completedProjects: 37,
+    availability: { en: "Available This Week", id: "Tersedia Minggu Ini" },
+    responseTime: { en: "Within 2 hours", id: "Dalam 2 jam" },
+    phone: "+62 811-2890-332",
     estimatedRate: "IDR 250.000 / m²",
-    bio: "Principal architect crafting passive-cooled tropical residences with warm ivory palettes, natural cross-ventilation, and timeless proportions.",
+    bio: {
+      en: "Principal architect crafting passive-cooled tropical residences with warm ivory palettes, natural cross-ventilation, and timeless proportions.",
+      id: "Arsitek utama yang merancang hunian tropis berpenghawaan alami dengan palet hangat, ventilasi silang, dan proporsi ruang yang abadi.",
+    },
+    specialties: {
+      en: [
+        "Concept & 3D Architectural Visualization",
+        "DED Working Drawings & PBG Documentation",
+        "Passive Cooling & Daylighting Design",
+        "Site Feasibility & Zoning Review",
+      ],
+      id: [
+        "Konsep Desain & Visualisasi 3D",
+        "Gambar Kerja DED & Dokumen PBG/IMB",
+        "Desain Penghawaan & Pencahayaan Alami",
+        "Studi Kelayakan Lahan & Tata Ruang",
+      ],
+    },
     portfolio: ["Kemang Courtyard House", "Ubud Cliff Pavilion", "Menteng Townhouse"],
     avatar:
       "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=80",
@@ -49,8 +105,29 @@ export const PROFESSIONALS = [
     experience: "9 years",
     rating: 4.9,
     reviews: 52,
+    completedProjects: 51,
+    availability: { en: "Available This Week", id: "Tersedia Minggu Ini" },
+    responseTime: { en: "Within 3 hours", id: "Dalam 3 jam" },
+    phone: "+62 812-8700-910",
     estimatedRate: "IDR 300.000 / m²",
-    bio: "Editorial interior styling blending bespoke teak furniture, linen drapery, natural stone, and warm architectural lighting.",
+    bio: {
+      en: "Editorial interior styling blending bespoke teak furniture, linen drapery, natural stone, and warm architectural lighting.",
+      id: "Penataan interior editorial yang memadukan furnitur jati custom, tirai linen, batu alam, dan pencahayaan arsitektural hangat.",
+    },
+    specialties: {
+      en: [
+        "Custom Kitchen Set & Wardrobe Planning",
+        "Material Board & Lighting Specification",
+        "Turnkey Styling & FF&E Procurement",
+        "Space Optimization for Townhouses & Villas",
+      ],
+      id: [
+        "Perancangan Kitchen Set & Lemari Custom",
+        "Kurasi Material & Spesifikasi Pencahayaan",
+        "Penataan Menyeluruh & Pengadaan Furnitur",
+        "Optimalisasi Tata Ruang Rumah & Vila",
+      ],
+    },
     portfolio: ["Senopati Penthouse", "Pondok Indah Villa", "Canggu Boutique Spa"],
     avatar:
       "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=500&q=80",
@@ -63,8 +140,29 @@ export const PROFESSIONALS = [
     experience: "11 years",
     rating: 4.8,
     reviews: 73,
+    completedProjects: 68,
+    availability: { en: "Available Immediately", id: "Siap Mulai Segera" },
+    responseTime: { en: "Within 2 hours", id: "Dalam 2 jam" },
+    phone: "+62 813-2245-612",
     estimatedRate: "IDR 3.800.000 / m²",
-    bio: "Structural and aesthetic home transformations, kitchen remodels, and heritage townhouse restorations delivered on schedule.",
+    bio: {
+      en: "Structural and aesthetic home transformations, kitchen remodels, and heritage townhouse restorations delivered on schedule.",
+      id: "Transformasi struktur dan estetika rumah, perombakan dapur, serta restorasi hunian klasik yang tepat waktu dan terukur.",
+    },
+    specialties: {
+      en: [
+        "Full Interior & Facade Remodeling",
+        "Roof Truss & Ceiling Replacement",
+        "Bathroom & Kitchen Layout Upgrades",
+        "Structural Crack Repair & Waterproofing",
+      ],
+      id: [
+        "Renovasi Menyeluruh Interior & Fasad",
+        "Penggantian Rangka Atap & Plafon",
+        "Perombakan Kamar Mandi & Dapur",
+        "Perbaikan Struktur Retak & Anti-Bocor",
+      ],
+    },
     portfolio: ["Dago Heritage Remodel", "Bintaro Modern Kitchen", "Menteng Facade"],
     avatar:
       "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80",
@@ -77,8 +175,29 @@ export const PROFESSIONALS = [
     experience: "16 years",
     rating: 4.9,
     reviews: 89,
+    completedProjects: 112,
+    availability: { en: "Available Next Week", id: "Tersedia Minggu Depan" },
+    responseTime: { en: "Within 3 hours", id: "Dalam 3 jam" },
+    phone: "+62 819-3400-771",
     estimatedRate: "IDR 350.000 / day",
-    bio: "Master woodworker crafting custom teak doors, pergola roofs, fluted wall paneling, and solid wood cabinetry.",
+    bio: {
+      en: "Master woodworker crafting custom teak doors, pergola roofs, fluted wall paneling, and solid wood cabinetry.",
+      id: "Tukang kayu ahli yang mengerjakan pintu jati custom, atap pergola, panel dinding kisi-kisi, dan kabinet kayu solid.",
+    },
+    specialties: {
+      en: [
+        "Solid Teak & Merbau Doors / Window Frames",
+        "Custom Pergola, Gazebo & Timber Decking",
+        "Fluted Wall Panels & Built-in Shelving",
+        "Precision Wood Finishing & Varnish",
+      ],
+      id: [
+        "Pintu & Kusen Kayu Jati / Merbau Solid",
+        "Pergola, Gazebo & Decking Kayu Outdoor",
+        "Panel Dinding Fluted & Rak Tanam",
+        "Finishing Kayu Halus & Pelitur Natural",
+      ],
+    },
     portfolio: ["Ubud Teak Pergola", "Canggu Custom Wardrobe", "Sanur Decking"],
     avatar:
       "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80",
@@ -91,8 +210,29 @@ export const PROFESSIONALS = [
     experience: "10 years",
     rating: 4.8,
     reviews: 61,
+    completedProjects: 94,
+    availability: { en: "Available Immediately", id: "Siap Mulai Segera" },
+    responseTime: { en: "Within 1 hour", id: "Dalam 1 jam" },
+    phone: "+62 812-9012-448",
     estimatedRate: "IDR 275.000 / day",
-    bio: "Certified residential & smart-home electrical specialist handling concealed architectural lighting, panel upgrades, and solar readiness.",
+    bio: {
+      en: "Certified residential & smart-home electrical specialist handling concealed architectural lighting, panel upgrades, and solar readiness.",
+      id: "Spesialis kelistrikan hunian & smart home bersertifikat untuk instalasi lampu tersembunyi, upgrade panel MCB, dan jalur panel surya.",
+    },
+    specialties: {
+      en: [
+        "Full House Rewiring & Grounding Safety",
+        "Architectural LED Strip & Dimmer Setup",
+        "Smart Switch, CCTV & Intercom Cabling",
+        "3-Phase Panel Balancing & Surge Protection",
+      ],
+      id: [
+        "Instalasi Ulang Kabel Rumah & Grounding",
+        "Pemasangan LED Strip Arsitektural & Dimmer",
+        "Kabel Smart Switch, CCTV & Interkom",
+        "Penataan Panel 3-Fasa & Penangkal Arus",
+      ],
+    },
     portfolio: ["BSD Smart Villa", "Kemang Lighting Grid", "Senopati Office"],
     avatar:
       "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&q=80",
@@ -105,8 +245,29 @@ export const PROFESSIONALS = [
     experience: "13 years",
     rating: 4.9,
     reviews: 57,
+    completedProjects: 83,
+    availability: { en: "Available Immediately", id: "Siap Mulai Segera" },
+    responseTime: { en: "Within 2 hours", id: "Dalam 2 jam" },
+    phone: "+62 817-5501-902",
     estimatedRate: "IDR 260.000 / day",
-    bio: "Precision hot-water piping, concealed rain-shower installations, pool filtration plumbing, and leak diagnostics.",
+    bio: {
+      en: "Precision hot-water piping, concealed rain-shower installations, pool filtration plumbing, and leak diagnostics.",
+      id: "Ahli instalasi pipa air panas PPR, rain-shower tanam, sistem filtrasi kolam renang, dan deteksi kebocoran pipa presisi.",
+    },
+    specialties: {
+      en: [
+        "PPR Hot & Cold Water Piping",
+        "Concealed Mixer & Sanitary Fixture Fitting",
+        "Booster Pump, Water Tank & Bio-Septic Setup",
+        "Pressure Leak Detection & Pipe Replacement",
+      ],
+      id: [
+        "Instalasi Pipa Air Panas & Dingin PPR",
+        "Pemasangan Kran Tanam & Sanitari Modern",
+        "Instalasi Pompa Dorong, Toren & Bio-Septic",
+        "Deteksi Kebocoran Tekanan & Ganti Pipa",
+      ],
+    },
     portfolio: ["Uluwatu Cliff Plumbing", "Ubud Spa Pipings", "Jimbaran Resort"],
     avatar:
       "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=500&q=80",
@@ -119,8 +280,29 @@ export const PROFESSIONALS = [
     experience: "12 years",
     rating: 4.8,
     reviews: 44,
+    completedProjects: 76,
+    availability: { en: "Available Next Week", id: "Tersedia Minggu Depan" },
+    responseTime: { en: "Within 3 hours", id: "Dalam 3 jam" },
+    phone: "+62 856-7712-304",
     estimatedRate: "IDR 280.000 / day",
-    bio: "Fine installation of large-format travertine slabs, handmade terracotta tiles, and natural Sukabumi pool stone.",
+    bio: {
+      en: "Fine installation of large-format travertine slabs, handmade terracotta tiles, and natural Sukabumi pool stone.",
+      id: "Pemasangan presisi granit slab ukuran besar, ubin terakota, marmer, dan batu hijau Sukabumi untuk kolam renang.",
+    },
+    specialties: {
+      en: [
+        "Large-Format Homogeneous & Marble Slab Laying",
+        "Laser-Level Floor Grading & Waterproofing",
+        "Natural Andesite, Travertine & Pool Stone",
+        "Epoxy Grouting & Mitered Edge Finishing",
+      ],
+      id: [
+        "Pemasangan Granit Slab & Marmer Ukuran Besar",
+        "Perataan Laser & Waterproofing Lantai Basah",
+        "Batu Alam Andesit, Travertine & Batu Kolam",
+        "Nat Epoxy & Potongan Sudut Adu Manis",
+      ],
+    },
     portfolio: ["Cilandak Pool Stone", "Kemang Travertine Lobby", "Dago Terrace"],
     avatar:
       "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=500&q=80",
@@ -133,8 +315,29 @@ export const PROFESSIONALS = [
     experience: "8 years",
     rating: 4.7,
     reviews: 39,
+    completedProjects: 65,
+    availability: { en: "Available Immediately", id: "Siap Mulai Segera" },
+    responseTime: { en: "Within 2 hours", id: "Dalam 2 jam" },
+    phone: "+62 812-6623-819",
     estimatedRate: "IDR 225.000 / day",
-    bio: "Specialist in limewash textures, matte mineral paints, and exterior weather-resistant tropical coatings.",
+    bio: {
+      en: "Specialist in limewash textures, matte mineral paints, and exterior weather-resistant tropical coatings.",
+      id: "Spesialis cat tekstur limewash, cat mineral matte interior, dan pelapis eksterior tahan cuaca tropis.",
+    },
+    specialties: {
+      en: [
+        "Limewash & Venetian Plaster Accent Walls",
+        "Alkali-Resistant Exterior Weather Shield",
+        "Skim Coat Smoothing & Crack Treatment",
+        "Duco Spray Finishing for Doors & Trim",
+      ],
+      id: [
+        "Cat Tekstur Limewash & Kamprot Halus",
+        "Pengecatan Eksterior Tahan Panas & Hujan",
+        "Acian Halus Skim Coat & Perbaikan Retak Rambut",
+        "Cat Semprot Duco untuk Pintu & Lis",
+      ],
+    },
     portfolio: ["Kebayoran Limewash", "Canggu Terracotta Wall", "Menteng Villa"],
     avatar:
       "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=500&q=80",
@@ -147,8 +350,29 @@ export const PROFESSIONALS = [
     experience: "15 years",
     rating: 4.8,
     reviews: 95,
+    completedProjects: 130,
+    availability: { en: "Available This Week", id: "Tersedia Minggu Ini" },
+    responseTime: { en: "Within 2 hours", id: "Dalam 2 jam" },
+    phone: "+62 815-8801-225",
     estimatedRate: "IDR 200.000 / day",
-    bio: "Experienced masonry, foundation, plastering, and structural concrete crew ready for residential builds and extensions.",
+    bio: {
+      en: "Experienced masonry, foundation, plastering, and structural concrete crew ready for residential builds and extensions.",
+      id: "Tim tukang batu, pondasi, plester aci, dan cor beton berpengalaman untuk pembangunan rumah baru maupun perluasan ruang.",
+    },
+    specialties: {
+      en: [
+        "Foundation, Bricklaying & Plastering",
+        "Concrete Column, Beam & Slab Casting",
+        "House Extension & Partition Wall Builds",
+        "Site Prep, Demolition & Clean-Up",
+      ],
+      id: [
+        "Pekerjaan Pondasi, Pasang Bata & Plester Aci",
+        "Pengecoran Kolom, Balok & Dak Beton",
+        "Penambahan Ruang & Dinding Sekat",
+        "Bongkaran, Galian & Pembersihan Lahan",
+      ],
+    },
     portfolio: ["Tabanan Villa Structure", "Bekasi Townhouse", "Lembang Extension"],
     avatar:
       "https://images.unsplash.com/photo-1544723795-3fb6469f5b39?auto=format&fit=crop&w=500&q=80",

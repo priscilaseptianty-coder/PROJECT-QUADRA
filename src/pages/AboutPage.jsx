@@ -1,20 +1,21 @@
 import { Link } from "react-router-dom";
+import { useLanguage } from "../context/LanguageContext.jsx";
 
 export default function AboutPage() {
+  const { t } = useLanguage();
+
   return (
     <main className="paper-texture min-h-screen py-20 px-6 sm:px-8">
       <div className="max-w-5xl mx-auto space-y-14">
         <div className="text-center space-y-5">
           <span className="text-xs uppercase tracking-[0.24em] text-[#B85E40] font-semibold">
-            About Atelier Property
+            {t("about.badge")}
           </span>
           <h1 className="font-serif text-5xl sm:text-6xl text-[#2B2623]">
-            Where Tropical Architecture Meets Trusted Craft.
+            {t("about.title")}
           </h1>
           <p className="text-base sm:text-lg text-[#77736F] max-w-2xl mx-auto leading-relaxed">
-            Founded in Bali and Jakarta, ATELIER PROPERTY unites curated real
-            estate, vetted construction professionals, and end-to-end project
-            management inside one serene ecosystem.
+            {t("about.body")}
           </p>
         </div>
 
@@ -26,18 +27,9 @@ export default function AboutPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {[
-            {
-              title: "Curated Properties",
-              text: "Every villa, residence, and land parcel is evaluated for architectural integrity and legal clarity.",
-            },
-            {
-              title: "Verified Artisans",
-              text: "From structural engineers to master teak carpenters, we connect you with proven craftspeople.",
-            },
-            {
-              title: "Managed Projects",
-              text: "Plan RAB budgets, construction timelines, and site progress updates effortlessly in one studio.",
-            },
+            { title: t("about.c1Title"), text: t("about.c1Text") },
+            { title: t("about.c2Title"), text: t("about.c2Text") },
+            { title: t("about.c3Title"), text: t("about.c3Text") },
           ].map((item) => (
             <div
               key={item.title}
@@ -58,7 +50,7 @@ export default function AboutPage() {
             to="/properties"
             className="inline-block px-8 py-4 rounded-full bg-[#33394C] text-[#F3F0E7] text-xs uppercase tracking-[0.16em] font-semibold hover:bg-[#B85E40] transition"
           >
-            Explore Properties
+            {t("about.cta")}
           </Link>
         </div>
       </div>

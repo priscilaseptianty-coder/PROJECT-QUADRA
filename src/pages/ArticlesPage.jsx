@@ -1,17 +1,20 @@
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { ARTICLES } from "../data/editorial.js";
+import { useLanguage } from "../context/LanguageContext.jsx";
 
 export function ArticlesPage() {
+  const { t } = useLanguage();
+
   return (
     <main className="paper-texture min-h-screen py-16 px-6 sm:px-8">
       <div className="max-w-7xl mx-auto">
         <div className="mb-12">
           <span className="text-xs uppercase tracking-[0.24em] text-[#B85E40] font-semibold">
-            Editorial Journal
+            {t("articles.badge")}
           </span>
           <h1 className="font-serif text-4xl sm:text-6xl text-[#2B2623] mt-2">
-            Architecture, Construction &amp; Material Essays
+            {t("articles.title")}
           </h1>
         </div>
 
@@ -42,7 +45,7 @@ export function ArticlesPage() {
                   to={`/articles/${article.id}`}
                   className="text-xs uppercase tracking-[0.16em] font-semibold text-[#33394C] hover:text-[#B85E40]"
                 >
-                  Read Article →
+                  {t("articles.readMore")}
                 </Link>
               </div>
             </article>
@@ -55,6 +58,7 @@ export function ArticlesPage() {
 
 export function ArticleDetailPage() {
   const { id } = useParams();
+  const { t } = useLanguage();
   const article = ARTICLES.find((a) => String(a.id) === String(id)) || ARTICLES[0];
 
   return (
@@ -64,7 +68,7 @@ export function ArticleDetailPage() {
           to="/articles"
           className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] font-semibold text-[#77736F] hover:text-[#B85E40]"
         >
-          <ArrowLeft className="w-4 h-4" /> Back to Articles
+          <ArrowLeft className="w-4 h-4" /> {t("articles.back")}
         </Link>
         <span className="block text-xs uppercase tracking-[0.18em] text-[#B85E40] font-semibold">
           {article.category} · {article.date} · {article.readTime}

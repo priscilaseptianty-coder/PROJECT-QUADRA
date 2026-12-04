@@ -1,21 +1,38 @@
 import { createContext, useContext, useState, useEffect, useCallback } from "react";
 import { PROPERTIES } from "../data/properties.js";
 import { PROFESSIONALS } from "../data/services.js";
-import { INITIAL_PROJECTS } from "../data/editorial.js";
+import { VENDORS } from "../data/vendors.js";
+import { INITIAL_PROJECTS, TESTIMONIALS } from "../data/editorial.js";
 
-const STORAGE_KEY = "atelier_property_state_v1";
+const STORAGE_KEY = "atelier_property_state_v2";
+const ADMIN_SESSION_KEY = "atelier_admin_auth_v1";
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("atelier_property_state_v1");
     if (raw) {
       const parsed = JSON.parse(raw);
       return {
-        properties: parsed.properties || PROPERTIES,
+        properties: Array.isArray(parsed.properties) && parsed.properties.length > 0 ? parsed.properties : PROPERTIES,
+        professionals:
+          Array.isArray(parsed.professionals) && parsed.professionals.length > 0
+            ? parsed.professionals
+            : PROFESSIONALS,
+        vendors:
+          Array.isArray(parsed.vendors) && parsed.vendors.length > 0
+            ? parsed.vendors
+            : VENDORS,
         wishlist: parsed.wishlist || [1, 2],
         projects: parsed.projects || INITIAL_PROJECTS,
+        testimonials:
+          Array.isArray(parsed.testimonials) && parsed.testimonials.length > 0
+            ? parsed.testimonials
+            : TESTIMONIALS,
         visitRequests: parsed.visitRequests || [],
         quoteRequests: parsed.quoteRequests || [],
+        vendorInquiries: parsed.vendorInquiries || [],
+        architectConsults: parsed.architectConsults || [],
+        legalBriefs: parsed.legalBriefs || [],
         contactMessages: parsed.contactMessages || [],
         user: parsed.user || {
           name: "Clara Wijaya",
@@ -31,10 +48,16 @@ function loadState() {
 
   return {
     properties: PROPERTIES,
+    professionals: PROFESSIONALS,
+    vendors: VENDORS,
     wishlist: [1, 2],
     projects: INITIAL_PROJECTS,
+    testimonials: TESTIMONIALS,
     visitRequests: [],
     quoteRequests: [],
+    vendorInquiries: [],
+    architectConsults: [],
+    legalBriefs: [],
     contactMessages: [],
     user: {
       name: "Clara Wijaya",
@@ -45,10 +68,19 @@ function loadState() {
   };
 }
 
+function loadAdminSession() {
+  try {
+    return sessionStorage.getItem(ADMIN_SESSION_KEY) === "true";
+  } catch {
+    return false;
+  }
+}
+
 const AtelierContext = createContext(null);
 
 export function AtelierProvider({ children }) {
   const [state, setState] = useState(loadState);
+  const [adminAuthenticated, setAdminAuthenticated] = useState(loadAdminSession);
   const [toast, setToast] = useState("");
 
   useEffect(() => {
@@ -69,7 +101,6 @@ export function AtelierProvider({ children }) {
     return () => clearTimeout(t);
   }, [toast]);
 
-  // Wishlist
   function toggleWishlist(propertyId) {
     setState((prev) => {
       const exists = prev.wishlist.includes(propertyId);
@@ -81,67 +112,12 @@ export function AtelierProvider({ children }) {
     });
   }
 
-  // Cart
-  function addToCart(material, quantity = 1) {
-    setState((prev) => {
-      const existing = prev.cart.find((item) => item.id === material.id);
-      const nextCart = existing
-        ? prev.cart.map((item) =>
-            item.id === material.id
-              ? { ...item, quantity: item.quantity + quantity }
-              : item
-          )
-        : [...prev.cart, { ...material, quantity }];
-      return { ...prev, cart: nextCart };
-    });
-    showToast(`Added ${material.name} to cart`);
-  }
-
-  function updateCartQty(id, qty) {
-    setState((prev) => ({
-      ...prev,
-      cart:
-        qty <= 0
-          ? prev.cart.filter((item) => item.id !== id)
-          : prev.cart.map((item) =>
-              item.id === id ? { ...item, quantity: qty } : item
-            ),
-    }));
-  }
-
-  function removeFromCart(id) {
-    setState((prev) => ({
-      ...prev,
-      cart: prev.cart.filter((item) => item.id !== id),
-    }));
-    showToast("Item removed from cart");
-  }
-
-  function placeOrder() {
-    setState((prev) => {
-      if (prev.cart.length === 0) return prev;
-      const total = prev.cart.reduce(
-        (sum, item) => sum + item.price * item.quantity,
-        0
-      );
-      const newOrder = {
-        id: `ATL-2026-${Math.floor(100 + Math.random() * 900)}`,
-        date: new Date().toISOString().slice(0, 10),
-        items: prev.cart,
-        total,
-        status: "Confirmed",
-      };
-      return { ...prev, cart: [], orders: [newOrder, ...prev.orders] };
-    });
-    showToast("Material order confirmed!");
-  }
-
-  // Visits & Quotes & Contact
+  // Visits, Quotes, Vendor Inquiries, Architect Consults, Legal Briefs & Contact
   function scheduleVisit(payload) {
     setState((prev) => ({
       ...prev,
       visitRequests: [
-        { id: Date.now(), status: "Scheduled", ...payload },
+        { id: Date.now(), createdAt: new Date().toISOString().slice(0, 10), status: "Scheduled", ...payload },
         ...prev.visitRequests,
       ],
     }));
@@ -152,22 +128,229 @@ export function AtelierProvider({ children }) {
     setState((prev) => ({
       ...prev,
       quoteRequests: [
-        { id: Date.now(), status: "Pending Review", ...payload },
+        { id: Date.now(), createdAt: new Date().toISOString().slice(0, 10), status: "Pending Review", ...payload },
         ...prev.quoteRequests,
       ],
     }));
     showToast("Quotation request sent!");
   }
 
+  function requestVendorInquiry(payload) {
+    setState((prev) => ({
+      ...prev,
+      vendorInquiries: [
+        { id: Date.now(), createdAt: new Date().toISOString().slice(0, 10), status: "New Inquiry", ...payload },
+        ...prev.vendorInquiries,
+      ],
+    }));
+    showToast("Vendor inquiry sent!");
+  }
+
+  function requestArchitectConsult(payload) {
+    setState((prev) => ({
+      ...prev,
+      architectConsults: [
+        { id: Date.now(), createdAt: new Date().toISOString().slice(0, 10), status: "Requested", ...payload },
+        ...prev.architectConsults,
+      ],
+    }));
+    showToast("Architect consultation request confirmed!");
+  }
+
+  function requestLegalBrief(payload) {
+    setState((prev) => ({
+      ...prev,
+      legalBriefs: [
+        { id: Date.now(), createdAt: new Date().toISOString().slice(0, 10), status: "Under Review", ...payload },
+        ...prev.legalBriefs,
+      ],
+    }));
+    showToast("Legal & SHM brief request submitted!");
+  }
+
   function sendContactMessage(payload) {
     setState((prev) => ({
       ...prev,
-      contactMessages: [{ id: Date.now(), ...payload }, ...prev.contactMessages],
+      contactMessages: [
+        { id: Date.now(), createdAt: new Date().toISOString().slice(0, 10), ...payload },
+        ...prev.contactMessages,
+      ],
     }));
     showToast("Your message has been sent to Atelier Property.");
   }
 
-  // Projects Management
+  function addTestimonial({ name, role, quote }) {
+    const cleanName = name.trim();
+    const cleanRole = role.trim() || "Verified Client";
+    const cleanQuote = quote.trim();
+    if (!cleanName || !cleanQuote) return;
+
+    setState((prev) => ({
+      ...prev,
+      testimonials: [
+        {
+          id: Date.now(),
+          name: cleanName,
+          role: cleanRole,
+          quote: cleanQuote,
+        },
+        ...(prev.testimonials || TESTIMONIALS),
+      ],
+    }));
+    showToast("Thank you! Your testimonial has been published.");
+  }
+
+  // Admin Property Management
+  function addPropertyListing(item) {
+    setState((prev) => ({
+      ...prev,
+      properties: [
+        {
+          ...item,
+          id: Date.now(),
+          featured: true,
+          yearBuilt: Number(item.yearBuilt) || 2026,
+          features: item.features?.length
+            ? item.features
+            : ["Verified Listing", "Tropical Architecture"],
+          images: [
+            item.image ||
+              "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
+          ],
+          agent: {
+            name: "Mahendra Putra",
+            role: "Senior Architectural Advisor",
+            phone: "+62 811-3890-221",
+            email: "concierge@atelierproperty.id",
+          },
+          coordinates: "-8.5069° S, 115.2625° E",
+        },
+        ...prev.properties,
+      ],
+    }));
+    showToast("Property listing published!");
+  }
+
+  function deletePropertyListing(propertyId) {
+    setState((prev) => ({
+      ...prev,
+      properties: prev.properties.filter((p) => p.id !== propertyId),
+    }));
+    showToast("Property removed");
+  }
+
+  function togglePropertyStatus(propertyId) {
+    setState((prev) => ({
+      ...prev,
+      properties: prev.properties.map((p) =>
+        p.id === propertyId
+          ? { ...p, status: p.status === "For Sale" ? "For Rent" : "For Sale" }
+          : p
+      ),
+    }));
+    showToast("Property status updated");
+  }
+
+  // Admin Services (Tukang) Management
+  function addProfessionalListing(item) {
+    setState((prev) => ({
+      ...prev,
+      professionals: [
+        {
+          id: Date.now(),
+          name: item.name,
+          category: item.category || "Building Worker",
+          location: item.location || "Jakarta & Bali",
+          experience: item.experience || "5 years",
+          rating: 4.9,
+          reviews: 1,
+          completedProjects: 12,
+          availability: { en: "Available Immediately", id: "Siap Mulai Segera" },
+          responseTime: { en: "Within 2 hours", id: "Dalam 2 jam" },
+          phone: item.phone || "+62 812-0000-000",
+          estimatedRate: item.estimatedRate || "IDR 250.000 / day",
+          bio: { en: item.bio, id: item.bio },
+          specialties: {
+            en: [item.specialty || "General Construction & Finishing"],
+            id: [item.specialty || "Konstruksi & Finishing Umum"],
+          },
+          portfolio: [item.portfolioItem || "Residential Project"],
+          avatar:
+            item.avatar ||
+            "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80",
+        },
+        ...prev.professionals,
+      ],
+    }));
+    showToast("Artisan / worker added!");
+  }
+
+  function deleteProfessionalListing(proId) {
+    setState((prev) => ({
+      ...prev,
+      professionals: prev.professionals.filter((p) => p.id !== proId),
+    }));
+    showToast("Artisan removed");
+  }
+
+  // Admin Vendors Management
+  function addVendorListing(item) {
+    setState((prev) => ({
+      ...prev,
+      vendors: [
+        {
+          id: Date.now(),
+          name: item.name,
+          categoryId: item.categoryId || "lighting",
+          categoryLabel: item.categoryLabel || { en: "Lighting & Lamps", id: "Lampu & Pencahayaan" },
+          tagline: { en: item.tagline, id: item.tagline },
+          location: item.location || "Jakarta",
+          serviceAreas: { en: item.serviceAreas || "Jabodetabek & Bali", id: item.serviceAreas || "Jabodetabek & Bali" },
+          established: Number(item.established) || 2020,
+          rating: 4.9,
+          reviews: 1,
+          minOrder: { en: item.minOrder || "1 project batch", id: item.minOrder || "1 paket proyek" },
+          leadTime: { en: item.leadTime || "7 – 14 business days", id: item.leadTime || "7 – 14 hari kerja" },
+          warranty: { en: item.warranty || "2-year supplier warranty", id: item.warranty || "Garansi vendor 2 tahun" },
+          certifications: ["Verified Atelier Partner"],
+          description: { en: item.description || item.tagline, id: item.description || item.tagline },
+          highlights: {
+            en: ["Custom project quotation available", "Nationwide shipping support"],
+            id: ["Tersedia penawaran khusus proyek", "Mendukung pengiriman antar kota"],
+          },
+          catalog: [
+            {
+              name: item.sampleProduct || "Signature Architectural Series",
+              spec: item.sampleSpec || "Custom specification upon order",
+              priceRange: item.samplePrice || "IDR 350.000 – 1.500.000",
+            },
+          ],
+          referenceProjects: ["Atelier Curated Residence"],
+          contact: {
+            phone: item.phone || "+62 21 7000 123",
+            whatsapp: item.whatsapp || "+62 812-0000-123",
+            email: item.email || "partner@atelierproperty.id",
+            showroom: item.location || "Jakarta",
+          },
+          image:
+            item.image ||
+            "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=80",
+        },
+        ...prev.vendors,
+      ],
+    }));
+    showToast("Vendor added to directory!");
+  }
+
+  function deleteVendorListing(vendorId) {
+    setState((prev) => ({
+      ...prev,
+      vendors: prev.vendors.filter((v) => v.id !== vendorId),
+    }));
+    showToast("Vendor removed");
+  }
+
+  // Projects Management (kept for backward compatibility)
   function createProject({ name, location, type, budgetTotal }) {
     const newProj = {
       id: Date.now(),
@@ -181,12 +364,8 @@ export function AtelierProvider({ children }) {
         { id: 1, category: "Initial Structure & Prep", planned: (Number(budgetTotal) || 500000000) * 0.5 },
       ],
       expenses: [],
-      materialsChecklist: [
-        { id: 1, name: "Site Survey & Soil Test", checked: false },
-      ],
-      timeline: [
-        { id: 1, phase: "Design & Permits", period: "Month 1", status: "Active" },
-      ],
+      materialsChecklist: [{ id: 1, name: "Site Survey & Soil Test", checked: false }],
+      timeline: [{ id: 1, phase: "Design & Permits", period: "Month 1", status: "Active" }],
       tasks: [{ id: 1, title: "Confirm architectural brief", done: false }],
       photos: [
         "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=80",
@@ -200,61 +379,37 @@ export function AtelierProvider({ children }) {
   function updateProject(projectId, updater) {
     setState((prev) => ({
       ...prev,
-      projects: prev.projects.map((p) =>
-        p.id === projectId ? updater(p) : p
-      ),
+      projects: prev.projects.map((p) => (p.id === projectId ? updater(p) : p)),
     }));
   }
 
-  // Listings & Materials Management (Dashboard)
-  function addPropertyListing(item) {
-    setState((prev) => ({
-      ...prev,
-      properties: [
-        {
-          ...item,
-          id: Date.now(),
-          featured: true,
-          yearBuilt: 2026,
-          features: ["Verified Listing", "Tropical Architecture"],
-          images: [
-            item.image ||
-              "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
-          ],
-          agent: {
-            name: prev.user?.name || "Atelier Advisor",
-            role: "Property Owner",
-            phone: prev.user?.phone || "+62 812-0000-000",
-            email: prev.user?.email || "owner@atelierproperty.id",
-          },
-          coordinates: "-8.5069° S, 115.2625° E",
-        },
-        ...prev.properties,
-      ],
-    }));
-    showToast("Property listing published!");
+  // Auth & Admin
+  function loginAdmin(email, password) {
+    const valid =
+      email.trim().toLowerCase() === "admin@atelierproperty.id" &&
+      password === "atelier2026";
+    if (valid) {
+      setAdminAuthenticated(true);
+      try {
+        sessionStorage.setItem(ADMIN_SESSION_KEY, "true");
+      } catch {
+        // ignore
+      }
+      showToast("Signed in to Admin Console");
+    }
+    return valid;
   }
 
-  function addMaterialListing(item) {
-    setState((prev) => ({
-      ...prev,
-      materials: [
-        {
-          ...item,
-          id: Date.now(),
-          image:
-            item.image ||
-            "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80",
-          specs: ["Standard SNI", "Verified Store"],
-          altOffers: [],
-        },
-        ...prev.materials,
-      ],
-    }));
-    showToast("Material added to store catalog!");
+  function logoutAdmin() {
+    setAdminAuthenticated(false);
+    try {
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+    } catch {
+      // ignore
+    }
+    showToast("Signed out of Admin Console");
   }
 
-  // Auth & Profile
   function loginUser({ email, name, role }) {
     setState((prev) => ({
       ...prev,
@@ -292,22 +447,40 @@ export function AtelierProvider({ children }) {
     <AtelierContext.Provider
       value={{
         properties: state.properties,
-        professionals: PROFESSIONALS,
+        professionals: state.professionals,
+        vendors: state.vendors,
         wishlist: state.wishlist,
         projects: state.projects,
+        testimonials: state.testimonials || TESTIMONIALS,
         visitRequests: state.visitRequests,
         quoteRequests: state.quoteRequests,
+        vendorInquiries: state.vendorInquiries,
+        architectConsults: state.architectConsults,
+        legalBriefs: state.legalBriefs,
         contactMessages: state.contactMessages,
         user: state.user,
+        adminAuthenticated,
         toast,
         showToast,
         toggleWishlist,
         scheduleVisit,
         requestQuote,
+        requestVendorInquiry,
+        requestArchitectConsult,
+        requestLegalBrief,
         sendContactMessage,
+        addTestimonial,
         createProject,
         updateProject,
         addPropertyListing,
+        deletePropertyListing,
+        togglePropertyStatus,
+        addProfessionalListing,
+        deleteProfessionalListing,
+        addVendorListing,
+        deleteVendorListing,
+        loginAdmin,
+        logoutAdmin,
         loginUser,
         logoutUser,
         switchRole,

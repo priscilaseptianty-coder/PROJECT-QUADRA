@@ -1,21 +1,53 @@
 import { useState, useEffect } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { Menu, X, Heart, User } from "lucide-react";
-import { useAtelier } from "../context/AtelierContext.jsx";
+import { Menu, X } from "lucide-react";
+import { useLanguage } from "../context/LanguageContext.jsx";
 
-const DRAWER_LINKS = [
-  { label: "Home", to: "/" },
-  { label: "Properties", to: "/properties" },
-  { label: "Construction Services", to: "/services" },
-  { label: "Projects", to: "/projects" },
-  { label: "Articles", to: "/articles" },
-  { label: "About Us", to: "/about" },
-  { label: "Contact", to: "/contact" },
-];
+function LanguageSwitcher({ compact = false }) {
+  const { lang, setLang } = useLanguage();
+
+  return (
+    <div
+      role="group"
+      aria-label="Language switcher"
+      className={`inline-flex items-center rounded-full border border-[#D6C7B0] bg-[#FAF8F3] p-0.5 ${
+        compact ? "text-[11px]" : "text-xs"
+      }`}
+    >
+      {["en", "id"].map((code) => {
+        const active = lang === code;
+        return (
+          <button
+            key={code}
+            type="button"
+            onClick={() => setLang(code)}
+            className={`px-2.5 py-1 rounded-full uppercase tracking-[0.14em] font-semibold transition cursor-pointer ${
+              active
+                ? "bg-[#33394C] text-[#F3F0E7]"
+                : "text-[#77736F] hover:text-[#2B2623]"
+            }`}
+          >
+            {code.toUpperCase()}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
 
 export default function Navbar() {
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const { wishlist, user } = useAtelier();
+  const { t } = useLanguage();
+
+  const drawerLinks = [
+    { label: t("nav.home"), to: "/" },
+    { label: t("nav.properties"), to: "/properties" },
+    { label: t("nav.services"), to: "/services" },
+    { label: t("nav.vendors"), to: "/vendors" },
+    { label: t("nav.articles"), to: "/articles" },
+    { label: t("nav.about"), to: "/about" },
+    { label: t("nav.contact"), to: "/contact" },
+  ];
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -30,12 +62,12 @@ export default function Navbar() {
     <>
       <header className="sticky top-0 z-40 bg-[#F3F0E7]/90 backdrop-blur-md border-b border-[#D6C7B0]/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-4">
-          {/* Left: Hamburger */}
+          {/* Left: Hamburger + Desktop Nav */}
           <div className="flex items-center gap-4">
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              aria-label="Open navigation menu"
+              aria-label={t("nav.openMenu")}
               className="p-2.5 rounded-full border border-[#D6C7B0] text-[#33394C] hover:bg-[#D6C7B0]/30 transition cursor-pointer"
             >
               <Menu className="w-5 h-5" />
@@ -47,7 +79,7 @@ export default function Navbar() {
                   `hover:text-[#B85E40] transition ${isActive ? "text-[#B85E40] font-semibold" : ""}`
                 }
               >
-                Properties
+                {t("nav.properties")}
               </NavLink>
               <NavLink
                 to="/services"
@@ -55,15 +87,15 @@ export default function Navbar() {
                   `hover:text-[#B85E40] transition ${isActive ? "text-[#B85E40] font-semibold" : ""}`
                 }
               >
-                Services
+                {t("nav.services")}
               </NavLink>
               <NavLink
-                to="/projects"
+                to="/vendors"
                 className={({ isActive }) =>
                   `hover:text-[#B85E40] transition ${isActive ? "text-[#B85E40] font-semibold" : ""}`
                 }
               >
-                Projects
+                {t("nav.vendors")}
               </NavLink>
             </nav>
           </div>
@@ -77,35 +109,18 @@ export default function Navbar() {
               ATELIER PROPERTY
             </span>
             <span className="text-[10px] tracking-[0.28em] uppercase text-[#77736F] hidden sm:block">
-              Architecture · Build · Sanctuary
+              {t("common.brandTagline")}
             </span>
           </Link>
 
-          {/* Right: Quick Icons + Get Started */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            <Link
-              to="/dashboard"
-              aria-label="Wishlist and Dashboard"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-[#D6C7B0] text-xs text-[#33394C] hover:bg-[#D6C7B0]/30 transition"
-            >
-              <Heart className="w-4 h-4" />
-              <span>{wishlist.length}</span>
-            </Link>
-
-            <Link
-              to={user ? "/dashboard" : "/login"}
-              aria-label="Account"
-              className="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-medium text-[#33394C] hover:bg-[#D6C7B0]/30 transition"
-            >
-              <User className="w-4 h-4" />
-              <span>{user ? "Dashboard" : "Sign In"}</span>
-            </Link>
-
+          {/* Right: Language Switcher + Get Started */}
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <LanguageSwitcher compact />
             <Link
               to="/contact"
-              className="px-4 sm:px-5 py-2.5 rounded-full bg-[#33394C] text-[#F3F0E7] text-xs uppercase tracking-[0.14em] font-semibold hover:bg-[#B85E40] transition"
+              className="hidden sm:inline-flex px-4 sm:px-5 py-2.5 rounded-full bg-[#33394C] text-[#F3F0E7] text-xs uppercase tracking-[0.14em] font-semibold hover:bg-[#B85E40] transition"
             >
-              Get Started
+              {t("common.getStarted")}
             </Link>
           </div>
         </div>
@@ -124,7 +139,7 @@ export default function Navbar() {
           onClick={() => setDrawerOpen(false)}
         />
         <aside
-          className={`relative w-full max-w-sm h-full bg-[#F3F0E7] border-r border-[#D6C7B0] p-8 flex flex-col justify-between transition-transform duration-300 ease-out ${
+          className={`relative w-full max-w-sm h-full bg-[#F3F0E7] border-r border-[#D6C7B0] p-8 flex flex-col justify-between transition-transform duration-300 ease-out overflow-y-auto ${
             drawerOpen ? "translate-x-0" : "-translate-x-full"
           }`}
         >
@@ -136,7 +151,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setDrawerOpen(false)}
-                aria-label="Close drawer"
+                aria-label={t("nav.closeMenu")}
                 className="p-2 rounded-full border border-[#D6C7B0] text-[#33394C] hover:bg-[#D6C7B0]/40 transition cursor-pointer"
               >
                 <X className="w-4 h-4" />
@@ -144,7 +159,7 @@ export default function Navbar() {
             </div>
 
             <nav className="mt-8 flex flex-col gap-2">
-              {DRAWER_LINKS.map((item) => (
+              {drawerLinks.map((item) => (
                 <NavLink
                   key={item.to}
                   to={item.to}
@@ -164,25 +179,22 @@ export default function Navbar() {
             </nav>
           </div>
 
-          <div className="pt-6 border-t border-[#D6C7B0] flex flex-col gap-3">
-            <div className="flex items-center gap-3">
-              <Link
-                to="/dashboard"
-                onClick={() => setDrawerOpen(false)}
-                className="flex-1 text-center py-2.5 rounded-full border border-[#33394C] text-xs uppercase tracking-[0.14em] font-semibold text-[#33394C] hover:bg-[#33394C] hover:text-[#F3F0E7] transition"
-              >
-                Dashboard
-              </Link>
-              <Link
-                to="/login"
-                onClick={() => setDrawerOpen(false)}
-                className="flex-1 text-center py-2.5 rounded-full bg-[#33394C] text-xs uppercase tracking-[0.14em] font-semibold text-[#F3F0E7] hover:bg-[#B85E40] transition"
-              >
-                {user ? "Account" : "Login"}
-              </Link>
+          <div className="pt-6 border-t border-[#D6C7B0] flex flex-col gap-4">
+            <div className="flex items-center justify-between">
+              <span className="text-xs uppercase tracking-[0.16em] text-[#77736F] font-semibold">
+                {t("nav.language")}
+              </span>
+              <LanguageSwitcher />
             </div>
+            <Link
+              to="/contact"
+              onClick={() => setDrawerOpen(false)}
+              className="w-full text-center py-3 rounded-full bg-[#33394C] text-xs uppercase tracking-[0.14em] font-semibold text-[#F3F0E7] hover:bg-[#B85E40] transition"
+            >
+              {t("common.getStarted")}
+            </Link>
             <p className="text-xs text-[#77736F] text-center">
-              Integrated Luxury Tropical Property Ecosystem
+              {t("common.ecosystemTagline")}
             </p>
           </div>
         </aside>

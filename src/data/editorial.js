@@ -20,6 +20,20 @@ export const TESTIMONIALS = [
     quote:
       "The curation feels like a design studio rather than a noisy marketplace. Every contractor and material supplier we engaged delivered museum-grade craftsmanship.",
   },
+  {
+    id: 4,
+    name: "Hendrik & Nadia Tanoto",
+    role: "Private Residence Owners, Canggu",
+    quote:
+      "From site consultation to the final timber joinery, the Atelier team connected us with builders who genuinely cared about every architectural detail.",
+  },
+  {
+    id: 5,
+    name: "Raka Pradipta",
+    role: "Creative Retreat Founder, Uluwatu",
+    quote:
+      "Our cliffside renovation stayed on schedule and within budget. Having dedicated artisans and clear communication made the entire process effortless.",
+  },
 ];
 
 export const ARTICLES = [
